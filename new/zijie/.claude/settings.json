@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(python -c \"import flask, werkzeug, requests; print\\('flask', flask.__version__\\); print\\('werkzeug', werkzeug.__version__\\); print\\('requests', requests.__version__\\)\" 2>&1)",
+      "PowerShell($ok = $false; for \\($i=0; $i -lt 15; $i++\\) { try { $r = Invoke-RestMethod 'http://localhost:5000/api/health' -TimeoutSec 1; $ok = $true; Write-Output \\('flask up after {0}s: {1}' -f $i, \\($r | ConvertTo-Json -Compress\\)\\); break } catch { Start-Sleep -Seconds 1 } }; if \\(-not $ok\\) { Write-Output 'flask did not come up in 15s' })",
+      "PowerShell(try { $r = Invoke-WebRequest 'http://localhost:5000/api/state' -ErrorAction Stop } catch { $r = $_.Exception.Response }; Write-Output \\('Server header: {0}' -f $r.Headers.Server\\); Write-Output \\('Status: {0}' -f $r.StatusCode\\); Write-Output '---'; Get-NetTCPConnection -LocalPort 5000 -State Listen | Select-Object LocalAddress, LocalPort, OwningProcess)",
+      "PowerShell(Get-Process python -ErrorAction SilentlyContinue)",
+      "PowerShell($result = netstat -ano | Select-String '5000'; Write-Output \\($result -join \"`n\"\\))",
+      "Bash(python -c \"import flask, PySide6, requests, dotenv, PIL; print\\('all ready'\\)\")",
+      "Bash(python app.py)",
+      "Bash(curl -s http://localhost:5000/api/health)",
+      "Bash(curl -s http://localhost:5010/api/health)",
+      "Bash(python main.py --no-launch)"
+    ],
+    "additionalDirectories": []
+  }
+}

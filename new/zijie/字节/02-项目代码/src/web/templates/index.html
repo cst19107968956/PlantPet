@@ -1,0 +1,570 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#16a34a">
+    <title>植物庭院 — 你的治愈系花园</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css?v=1779572400000">
+</head>
+<body>
+    <div id="app">
+        <!-- ==================== 顶部导航 ==================== -->
+        <header class="top-nav">
+            <div class="nav-brand">
+                <span class="nav-icon">🌿</span>
+                <span class="nav-title">植物庭院</span>
+            </div>
+            <div class="nav-meta">
+                <span class="weather-badge" id="weatherBadge">☀️ 晴朗</span>
+                <button class="nav-btn" id="btnSettings" title="设置">⚙️</button>
+                <button class="nav-btn" id="btnAbout" title="关于">ℹ️</button>
+            </div>
+        </header>
+
+        <!-- ==================== 主庭院区域 ==================== -->
+        <main class="garden-stage" id="gardenStage">
+            <!-- 庭院背景层 -->
+            <div class="garden-bg" id="gardenBg">
+                <!-- 草地 -->
+                <div class="garden-ground"></div>
+
+                <!-- 石板路 -->
+                <div class="path-stone" style="--ps-left:18%;--ps-top:78%;--ps-w:8%;--ps-h:4%;--ps-r:12deg;"></div>
+                <div class="path-stone" style="--ps-left:24%;--ps-top:72%;--ps-w:9%;--ps-h:4.5%;--ps-r:-8deg;"></div>
+                <div class="path-stone" style="--ps-left:30%;--ps-top:66%;--ps-w:8%;--ps-h:4%;--ps-r:5deg;"></div>
+                <div class="path-stone" style="--ps-left:36%;--ps-top:60%;--ps-w:10%;--ps-h:5%;--ps-r:-3deg;"></div>
+                <div class="path-stone" style="--ps-left:42%;--ps-top:68%;--ps-w:7%;--ps-h:3.5%;--ps-r:10deg;"></div>
+                <div class="path-stone" style="--ps-left:46%;--ps-top:76%;--ps-w:9%;--ps-h:4.5%;--ps-r:-6deg;"></div>
+                <div class="path-stone" style="--ps-left:52%;--ps-top:82%;--ps-w:8%;--ps-h:4%;--ps-r:4deg;"></div>
+                <div class="path-stone" style="--ps-left:56%;--ps-top:88%;--ps-w:10%;--ps-h:5%;--ps-r:-2deg;"></div>
+                <div class="path-stone" style="--ps-left:62%;--ps-top:92%;--ps-w:8%;--ps-h:4%;--ps-r:7deg;"></div>
+
+                <!-- 水塘 -->
+                <div class="garden-pond">
+                    <div class="pond-ripple"></div>
+                    <div class="pond-ripple" style="animation-delay:1s;"></div>
+                    <div class="pond-ripple" style="animation-delay:2s;"></div>
+                </div>
+                <!-- 水塘鹅卵石 -->
+                <div class="pond-rock" style="--pr-left:68%;--pr-top:30%;"></div>
+                <div class="pond-rock" style="--pr-left:70%;--pr-top:28%;"></div>
+                <div class="pond-rock" style="--pr-left:72%;--pr-top:32%;"></div>
+                <div class="pond-rock" style="--pr-left:74%;--pr-top:29%;"></div>
+                <div class="pond-rock" style="--pr-left:76%;--pr-top:31%;"></div>
+                <div class="pond-rock" style="--pr-left:78%;--pr-top:28%;"></div>
+                <div class="pond-rock" style="--pr-left:80%;--pr-top:30%;"></div>
+                <div class="pond-rock" style="--pr-left:82%;--pr-top:33%;"></div>
+                <div class="pond-rock" style="--pr-left:84%;--pr-top:31%;"></div>
+                <div class="pond-rock" style="--pr-left:86%;--pr-top:34%;"></div>
+                <div class="pond-rock" style="--pr-left:85%;--pr-top:36%;"></div>
+                <div class="pond-rock" style="--pr-left:83%;--pr-top:38%;"></div>
+                <div class="pond-rock" style="--pr-left:81%;--pr-top:37%;"></div>
+                <div class="pond-rock" style="--pr-left:79%;--pr-top:39%;"></div>
+                <div class="pond-rock" style="--pr-left:77%;--pr-top:38%;"></div>
+                <div class="pond-rock" style="--pr-left:75%;--pr-top:40%;"></div>
+                <div class="pond-rock" style="--pr-left:73%;--pr-top:38%;"></div>
+                <div class="pond-rock" style="--pr-left:71%;--pr-top:40%;"></div>
+                <div class="pond-rock" style="--pr-left:69%;--pr-top:37%;"></div>
+                <div class="pond-rock" style="--pr-left:67%;--pr-top:35%;"></div>
+
+                <!-- 工具棚 -->
+                <div class="garden-shed">
+                    <div class="shed-roof"></div>
+                    <div class="shed-wall"></div>
+                    <div class="shed-door"></div>
+                    <div class="shed-window"></div>
+                </div>
+                <!-- 工具棚旁的铲子 -->
+                <div class="garden-tool" style="--gt-left:14%;--gt-top:38%;"></div>
+                <div class="garden-tool" style="--gt-left:15.5%;--gt-top:37%;"></div>
+
+                <!-- 长椅 -->
+                <div class="garden-bench">
+                    <div class="bench-back"></div>
+                    <div class="bench-seat"></div>
+                    <div class="bench-leg bench-leg-l"></div>
+                    <div class="bench-leg bench-leg-r"></div>
+                </div>
+
+                <!-- 信箱 -->
+                <div class="garden-mailbox">
+                    <div class="mailbox-box"></div>
+                    <div class="mailbox-flag"></div>
+                    <div class="mailbox-post"></div>
+                </div>
+
+                <!-- 栅栏 -->
+                <div class="garden-fence garden-fence-top"></div>
+                <div class="garden-fence garden-fence-right"></div>
+
+                <!-- 空花坛 -->
+                <div class="garden-planter" style="--gp-left:22%;--gp-top:32%;--gp-w:10%;--gp-h:6%;"></div>
+                <div class="garden-planter" style="--gp-left:48%;--gp-top:26%;--gp-w:8%;--gp-h:5%;"></div>
+                <div class="garden-planter" style="--gp-left:62%;--gp-top:42%;--gp-w:9%;--gp-h:5.5%;"></div>
+
+                <!-- 散落鹅卵石 -->
+                <div class="loose-rock" style="--lr-left:35%;--lr-top:82%;"></div>
+                <div class="loose-rock" style="--lr-left:38%;--lr-top:85%;"></div>
+                <div class="loose-rock" style="--lr-left:42%;--lr-top:83%;"></div>
+
+                <!-- 时间滤镜层 -->
+                <div class="time-overlay" id="timeOverlay"></div>
+                <!-- 阳光光斑 -->
+                <div class="sunlight-layer" id="sunlightLayer"></div>
+                <!-- 云朵层 -->
+                <div class="cloud-layer" id="cloudLayer">
+                    <div class="cloud cloud-1"></div>
+                    <div class="cloud cloud-2"></div>
+                    <div class="cloud cloud-3"></div>
+                </div>
+            </div>
+
+            <!-- 精灵层 -->
+            <div class="sprites-layer" id="spritesLayer"></div>
+
+            <!-- 空状态提示 -->
+            <div class="empty-state hidden" id="emptyState">
+                <div class="empty-glow"></div>
+                <div class="empty-hint">
+                    <span class="empty-icon">🌱</span>
+                    <p>你的庭院还空空的呢</p>
+                    <p class="empty-sub">为这里带来第一株植物吧</p>
+                </div>
+            </div>
+
+            <!-- 首页主操作 -->
+            <div class="home-actions" id="homeActions">
+                <label for="homeCameraInput" class="home-action-btn home-action-primary" id="adoptBtn">
+                    <span class="home-action-icon">📷</span>
+                    <span>拍照</span>
+                </label>
+                <button class="home-action-btn" id="btnWaterCheckin" type="button">
+                    <span class="home-action-icon">💧</span>
+                    <span>我浇水了</span>
+                </button>
+                <button class="home-action-btn" id="btnFertilizeCheckin" type="button">
+                    <span class="home-action-icon">🌿</span>
+                    <span>我施肥了</span>
+                </button>
+            </div>
+            <input type="file" id="homeCameraInput" accept="image/*" capture="environment" class="file-input-hidden">
+
+            <!-- 首次引导提示 -->
+            <div class="onboarding-tip hidden" id="onboardingTip">
+                <div class="onboarding-bubble">
+                    <p>👋 点击这里，领养你的第一株植物吧！</p>
+                    <span class="onboarding-arrow"></span>
+                </div>
+            </div>
+        </main>
+
+        <!-- ==================== 底部信息栏 ==================== -->
+        <footer class="bottom-bar">
+            <span id="companionshipDays">已陪伴 0 天</span>
+            <span class="bottom-sep">·</span>
+            <span id="petCount">花园里有 0 位伙伴</span>
+        </footer>
+
+        <!-- ==================== 领养面板 ==================== -->
+        <div class="panel-overlay hidden" id="adoptPanelOverlay">
+            <div class="adopt-panel" id="adoptPanel">
+                <div class="panel-handle"></div>
+                <div class="panel-header">
+                    <h2>🌱 为庭院带来新生命</h2>
+                    <button class="panel-close" id="closeAdoptPanel">✕</button>
+                </div>
+                <div class="panel-body">
+                    <div class="adopt-options">
+                        <label for="cameraInput" class="adopt-option adopt-option-primary">
+                            <span class="option-icon">📷</span>
+                            <div class="option-text">
+                                <strong>拍一张植物照片</strong>
+                                <span>识别并领养你家的植物</span>
+                            </div>
+                        </label>
+                        <input type="file" id="cameraInput" accept="image/*" capture="environment" class="file-input-hidden">
+
+                        <label for="uploadInput" class="adopt-option adopt-option-secondary">
+                            <span class="option-icon">🖼️</span>
+                            <div class="option-text">
+                                <strong>从相册选择</strong>
+                                <span>使用已有照片</span>
+                            </div>
+                        </label>
+                        <input type="file" id="uploadInput" accept="image/*" class="file-input-hidden">
+                    </div>
+                    <p class="panel-tip">💡 拍照时确保光线充足，植物主体清晰可见</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 拍照预览 ==================== -->
+        <div class="screen-overlay hidden" id="previewOverlay">
+            <div class="preview-card">
+                <div class="preview-header">
+                    <button class="btn-back" id="btnBackPreview">← 返回</button>
+                    <h3>确认照片</h3>
+                </div>
+                <div class="preview-image-wrap">
+                    <img id="previewImage" src="" alt="植物照片">
+                </div>
+                <div class="preview-actions">
+                    <button class="btn-primary" id="btnAnalyze">
+                        <span id="btnAnalyzeText">开始识别</span>
+                    </button>
+                    <button class="btn-ghost" id="btnRetake">重新选择</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 识别中 ==================== -->
+        <div class="screen-overlay hidden" id="identifyOverlay">
+            <div class="loading-scene">
+                <div class="loading-pet" id="loadingPet">
+                    <img src="" alt="" id="loadingPetImg" class="loading-pet-img">
+                    <div class="loading-aura"></div>
+                </div>
+                <h2 class="loading-title" id="loadingTitle">正在识别植物...</h2>
+                <div class="loading-bar">
+                    <div class="loading-fill" id="loadingFill"></div>
+                </div>
+                <p class="loading-hint" id="loadingHint">观察叶片形状...</p>
+            </div>
+        </div>
+
+        <!-- ==================== 识别结果确认 ==================== -->
+        <div class="screen-overlay hidden" id="identifyResultOverlay">
+            <div class="result-card">
+                <div class="result-header">
+                    <h3>🔍 识别结果</h3>
+                </div>
+                <div class="result-image-wrap">
+                    <img id="idResultPhoto" src="" alt="">
+                </div>
+                <div class="id-info">
+                    <h2 class="id-plant-name" id="idPlantName">--</h2>
+                    <p class="id-plant-desc" id="idPlantDesc">--</p>
+                    <div class="id-confidence">
+                        <span>可信度</span>
+                        <div class="conf-bar"><div class="conf-fill" id="idConfFill"></div></div>
+                        <span id="idConfValue">--</span>
+                    </div>
+                </div>
+                <div class="id-extra hidden" id="idExtraSection">
+                    <div class="extra-box hidden" id="idObservedSection">
+                        <p class="extra-title">观察特征</p>
+                        <ul class="extra-list" id="idObservedFeatures"></ul>
+                    </div>
+                    <div class="extra-box hidden" id="idCandidatesSection">
+                        <p class="extra-title">可能的品种</p>
+                        <div class="candidate-list" id="idLikelyCandidates"></div>
+                    </div>
+                    <div class="extra-box hidden" id="idUncertaintyBox">
+                        <p class="extra-title">⚠️ 线索不足</p>
+                        <p id="idUncertaintyReason">--</p>
+                    </div>
+                    <div class="extra-box hidden" id="idSuggestionsSection">
+                        <p class="extra-title">📷 拍摄建议</p>
+                        <div class="suggestion-list" id="idImprovementSuggestions"></div>
+                    </div>
+                </div>
+                <div class="result-actions">
+                    <button class="btn-primary" id="btnConfirmIdentify">✨ 就是这个，领养它</button>
+                    <button class="btn-ghost" id="btnRetryIdentify">识别不对，重新拍照</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 生成中（精灵诞生） ==================== -->
+        <div class="screen-overlay hidden" id="generatingOverlay">
+            <div class="birth-scene">
+                <div class="birth-light"></div>
+                <div class="birth-pet" id="birthPet">
+                    <img src="" alt="" id="birthPetImg">
+                </div>
+                <h2 class="birth-title" id="birthTitle">精灵正在诞生...</h2>
+                <div class="birth-progress">
+                    <div class="birth-progress-fill" id="birthProgressFill"></div>
+                </div>
+                <p class="birth-status" id="birthStatus">收集阳光...</p>
+            </div>
+        </div>
+
+        <!-- ==================== 选择宠物 ==================== -->
+        <div class="screen-overlay hidden" id="selectPetOverlay">
+            <div class="select-card">
+                <div class="select-header">
+                    <button class="btn-back" id="btnBackSelect">← 返回</button>
+                    <h3>选择你的植物伙伴</h3>
+                    <p>哪个精灵与这株植物最匹配？</p>
+                </div>
+                <div class="pet-grid" id="petGrid"></div>
+            </div>
+        </div>
+
+        <!-- ==================== 设定名字+性格 ==================== -->
+        <div class="screen-overlay hidden" id="setupOverlay">
+            <div class="setup-card">
+                <div class="setup-preview">
+                    <img id="setupPetImage" src="" alt="">
+                    <p id="setupTypeName">--</p>
+                </div>
+                <div class="setup-form">
+                    <div class="form-group">
+                        <label for="petNameInput">给TA起个名字</label>
+                        <input type="text" id="petNameInput" placeholder="例如：小绿、肉肉、阳阳..." maxlength="8">
+                        <span class="input-hint">最多8个字</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="personalitySelect">选择性格</label>
+                        <select id="personalitySelect">
+                            <option value="" disabled selected>请选择性格...</option>
+                            <option value="温柔">温柔型 — 说话体贴，像贴心小棉袄</option>
+                            <option value="活泼">活泼型 — 充满活力，元气满满</option>
+                            <option value="傲娇">傲娇型 — 嘴硬心软，偶尔说反话</option>
+                            <option value="高冷">高冷型 — 话少酷酷的，但关心你</option>
+                            <option value="治愈">治愈型 — 温暖如阳光，安抚心灵</option>
+                        </select>
+                        <span class="input-hint">性格决定精灵的说话方式</span>
+                    </div>
+                </div>
+                <div class="setup-actions">
+                    <button class="btn-primary" id="btnConfirmSetup" disabled>确认，带TA回家</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 精灵信息卡片 ==================== -->
+        <div class="pet-card-popup hidden" id="petCardPopup">
+            <div class="pet-card-arrow"></div>
+            <div class="pet-card-inner">
+                <div class="pet-card-header">
+                    <img id="popupPetImage" src="" alt="">
+                    <div class="pet-card-meta">
+                        <h3 id="popupPetName">--</h3>
+                        <span class="pet-card-type" id="popupPetType">--</span>
+                        <span class="pet-card-personality" id="popupPersonality">--</span>
+                    </div>
+                </div>
+                <div class="pet-card-status">
+                    <span class="status-badge" id="popupStatusBadge">
+                        <span class="status-dot" id="popupStatusDot"></span>
+                        <span id="popupStatusText">健康</span>
+                    </span>
+                    <span class="companionship-text" id="popupCompanionship">已陪伴 0 天</span>
+                </div>
+                <div class="pet-card-thought">
+                    <span class="thought-quote">💬</span>
+                    <p id="popupThought">...</p>
+                </div>
+                <div class="pet-card-actions">
+                    <label for="cameraInputPopup" class="btn-secondary">
+                        <span>📷 拍照检查</span>
+                    </label>
+                    <input type="file" id="cameraInputPopup" accept="image/*" capture="environment" class="file-input-hidden">
+                    <button class="btn-ghost btn-small" id="btnChatPet">💬 聊天</button>
+                    <button class="btn-ghost btn-small" id="btnViewHistory">📜 历史</button>
+                    <button class="btn-ghost btn-small" id="btnRename">✏️ 改名</button>
+                    <button class="btn-ghost btn-small" id="btnDeletePet" style="color:#991b1b;">🗑️ 删除</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 分析中（从精灵卡片触发） ==================== -->
+        <div class="screen-overlay hidden" id="analyzingOverlay">
+            <div class="analyze-scene">
+                <div class="analyze-pet-area">
+                    <img id="analyzePetImg" src="" alt="" class="analyze-pet-img">
+                    <div class="analyze-pray-hands">🙏</div>
+                    <div class="analyze-particles"></div>
+                </div>
+                <h2 class="analyze-title" id="analyzeTitle">正在倾听小绿的心声...</h2>
+                <div class="analyze-bar">
+                    <div class="analyze-fill" id="analyzeFill"></div>
+                </div>
+                <p class="analyze-hint" id="analyzeHint">仔细看看叶片的颜色...</p>
+            </div>
+        </div>
+
+        <!-- ==================== 追问界面 ==================== -->
+        <div class="screen-overlay hidden" id="questioningOverlay">
+            <div class="questioning-card">
+                <div class="questioning-header">
+                    <span class="questioning-icon">🔍</span>
+                    <h2>需要更多信息</h2>
+                    <p class="questioning-subtitle">为了更准确地判断植物状态，请回答以下问题</p>
+                </div>
+                <div class="questioning-body" id="questioningBody">
+                    <!-- 问题动态插入这里 -->
+                </div>
+                <div class="questioning-actions">
+                    <button class="btn-ghost" id="btnSkipQuestions">跳过</button>
+                    <button class="btn-primary" id="btnSubmitAnswers" disabled>提交回答</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 分析结果 ==================== -->
+        <div class="screen-overlay hidden" id="resultOverlay">
+            <div class="diagnosis-card">
+                <div class="diagnosis-pet-area">
+                    <img id="resultPetImage" src="" alt="">
+                    <div class="diagnosis-status-tag" id="resultStatusTag">--</div>
+                </div>
+                <div class="diagnosis-content">
+                    <div class="diagnosis-thought">
+                        <span class="quote-mark">"</span>
+                        <p id="resultThought">--</p>
+                    </div>
+                    <div class="diagnosis-advice" id="resultAdvice">
+                        <h4>🌿 养护建议</h4>
+                        <p id="adviceText">--</p>
+                    </div>
+                </div>
+                <div class="diagnosis-actions">
+                    <button class="btn-primary" id="btnBackGarden">好的，我知道了</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 历史记录面板 ==================== -->
+        <div class="panel-overlay hidden" id="historyPanelOverlay">
+            <div class="history-panel" id="historyPanel">
+                <div class="panel-handle"></div>
+                <div class="panel-header">
+                    <h2>📜 互动历史</h2>
+                    <button class="panel-close" id="closeHistoryPanel">✕</button>
+                </div>
+                <div class="history-list" id="historyList"></div>
+            </div>
+        </div>
+
+        <!-- ==================== 改名对话框 ==================== -->
+        <div class="overlay hidden" id="renameOverlay">
+            <div class="dialog-card">
+                <h3>✏️ 改名</h3>
+                <input type="text" id="renameInput" placeholder="新名字" maxlength="8">
+                <div class="dialog-actions">
+                    <button class="btn-ghost" id="btnCancelRename">取消</button>
+                    <button class="btn-primary" id="btnConfirmRename">确认</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 确认重置对话框 ==================== -->
+        <div class="overlay hidden" id="resetOverlay">
+            <div class="dialog-card">
+                <div class="dialog-icon">💔</div>
+                <h3>要告别现在的伙伴吗？</h3>
+                <p class="dialog-desc">重置后会清除所有记录，庭院将恢复空空的状态。</p>
+                <div class="dialog-actions">
+                    <button class="btn-ghost" id="btnCancelReset">再想想</button>
+                    <button class="btn-danger" id="btnConfirmReset">确认重置</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 确认删除宠物对话框 ==================== -->
+        <div class="overlay hidden" id="deletePetOverlay">
+            <div class="dialog-card">
+                <div class="dialog-icon">🍂</div>
+                <h3 id="deletePetTitle">确定要告别这位伙伴吗？</h3>
+                <p class="dialog-desc">删除后，这位植物精灵将离开庭院，相关记录也会被清除。</p>
+                <div class="dialog-actions">
+                    <button class="btn-ghost" id="btnCancelDeletePet">再想想</button>
+                    <button class="btn-danger" id="btnConfirmDeletePet">确认告别</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 设置面板 ==================== -->
+        <div class="panel-overlay hidden" id="settingsPanelOverlay">
+            <div class="settings-panel" id="settingsPanel">
+                <div class="panel-handle"></div>
+                <div class="panel-header">
+                    <h2>⚙️ 设置</h2>
+                    <button class="panel-close" id="closeSettingsPanel">✕</button>
+                </div>
+                <div class="settings-body">
+                    <div class="setting-item">
+                        <span>时间主题</span>
+                        <select id="timeThemeSelect">
+                            <option value="auto">自动（跟随真实时间）</option>
+                            <option value="day">白天</option>
+                            <option value="dusk">黄昏</option>
+                            <option value="night">夜晚</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <span>粒子效果</span>
+                        <label class="toggle">
+                            <input type="checkbox" id="particlesToggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item setting-danger">
+                        <button class="btn-danger-text" id="btnResetAll">🗑️ 清空所有数据</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 关于面板 ==================== -->
+        <div class="panel-overlay hidden" id="aboutPanelOverlay">
+            <div class="about-panel" id="aboutPanel">
+                <div class="panel-handle"></div>
+                <div class="panel-header">
+                    <h2>ℹ️ 关于</h2>
+                    <button class="panel-close" id="closeAboutPanel">✕</button>
+                </div>
+                <div class="about-body">
+                    <div class="about-logo">🌿</div>
+                    <h3>植物庭院</h3>
+                    <p class="about-version">v2.0</p>
+                    <p class="about-desc">拍一张植物照片，让它以精灵的形态入住你的庭院，倾听它的心声，陪伴它成长。</p>
+                    <div class="about-links">
+                        <a href="#" target="_blank">GitHub</a>
+                        <a href="#" target="_blank">反馈建议</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 粒子画布层 ==================== -->
+        <canvas class="particle-canvas" id="particleCanvas"></canvas>
+
+        <!-- ==================== 聊天面板 ==================== -->
+        <div class="panel-overlay hidden" id="chatPanelOverlay">
+            <div class="chat-panel" id="chatPanel">
+                <div class="panel-handle"></div>
+                <div class="chat-panel-header">
+                    <div class="chat-panel-avatar">🌿</div>
+                    <div class="chat-panel-title">
+                        <h3 id="chatPanelPetName">植物精灵</h3>
+                        <span id="chatPanelStatus">健康开心</span>
+                    </div>
+                    <button class="panel-close" id="closeChatPanel">✕</button>
+                </div>
+                <div class="chat-messages" id="chatMessages"></div>
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="和植物伙伴说点什么..." maxlength="100">
+                    <button id="btnChatSend">发送</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== Toast 提示 ==================== -->
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script src="/static/js/data.js?v=1779572400000"></script>
+    <script src="/static/js/utils.js?v=1779572400000"></script>
+    <script src="/static/js/state.js?v=1779572400000"></script>
+    <script src="/static/js/ui.js?v=1779572400000"></script>
+    <script src="/static/js/app.js?v=1779572400000"></script>
+</body>
+</html>

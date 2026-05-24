@@ -1,0 +1,63 @@
+{
+  "_comment": "PlantPet 本地配置文件 — 修改后重启服务生效。API Key 仍通过 .env 配置。",
+  "flask": {
+    "host": "0.0.0.0",
+    "port": 5010,
+    "debug": false
+  },
+  "upload": {
+    "max_content_length": 16777216,
+    "allowed_extensions": ["png", "jpg", "jpeg", "webp"],
+    "cleanup_max_age_days": 7,
+    "cleanup_max_files": 100
+  },
+  "session": {
+    "timeout": 1800
+  },
+  "mock": {
+    "severity_weights": {
+      "healthy": 5,
+      "mild": 15,
+      "moderate": 40,
+      "severe": 25,
+      "critical": 15
+    }
+  },
+  "llm": {
+    "timeout": 30,
+    "max_retries": 2,
+    "verify_ssl": true
+  },
+  "chat_memory": {
+    "max_conversations": 50,
+    "prompt_max_entries": 5,
+    "monologue_truncation": 60,
+    "user_msg_truncation": 40,
+    "ai_resp_truncation": 60
+  },
+  "desktop_drift_rules": {
+    "thirsty_after_hours": 48,
+    "sleep_after_hours": 8
+  },
+  "desktop_api": {
+    "state_file_name": "PlantPet/state.json",
+    "drift_check_interval": 1800,
+    "history_limit": 30,
+    "auto_advice": "该来看看我啦~"
+  },
+  "sse": {
+    "keepalive_interval": 15,
+    "queue_maxsize": 100
+  },
+  "plant_pet_desktop": {
+    "base_url": "http://localhost:5010",
+    "bubble_min_seconds": 300,
+    "bubble_max_seconds": 900,
+    "window_size": 200,
+    "drag_threshold": 5,
+    "screen_edge_offset_x": 60,
+    "screen_edge_offset_y": 80,
+    "tray_icon_size": 32,
+    "notification_ms": 4000
+  }
+}

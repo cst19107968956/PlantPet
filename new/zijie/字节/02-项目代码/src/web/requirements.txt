@@ -1,0 +1,16 @@
+# PlantPet - Python依赖
+# 安装: pip install -r requirements.txt
+
+# Web框架
+Flask==3.0.3
+Werkzeug==3.0.3
+
+# HTTP请求（LLM API调用）
+requests==2.32.3
+
+# 环境变量管理（可选，用于加载 .env 文件）
+python-dotenv==1.0.1
+
+# 工具
+# uuid 是 Python 标准库，无需安装
+# 桌面端依赖（PySide6 等）在 src/desktop/requirements.txt，web 服务不需要

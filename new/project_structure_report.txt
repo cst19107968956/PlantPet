@@ -1,0 +1,575 @@
+================================================================================
+项目结构报告：C:\Users\a1246\Desktop\new
+================================================================================
+
+================================================================================
+目录结构（排除虚拟环境/缓存等）
+================================================================================
+new/
+zijie/
+  字节/
+    01-项目总览/
+    02-项目代码/
+    03-测试与质量/
+    05-原始归档/
+      assets/
+      docs/
+      examples/
+      src/
+      tools/
+      reports/
+      tests/
+      agent0/
+      agentA/
+      agentB/
+      agentC/
+      agentD/
+        demo/
+        design/
+        desktop/
+        web/
+        plant_doctor/
+        plant_doctor/
+        docs/
+        pitch_deck/
+        poster/
+          app/
+          agents/
+          data/
+          desktop_api/
+          mock_data/
+          static/
+          templates/
+          agents/
+          docs/
+          mock_data/
+          static/
+          templates/
+          agents/
+            prompts/
+            chat_memories/
+            audio/
+            css/
+            generated_pets/
+            images/
+            js/
+            uploads/
+            prompts/
+            css/
+            js/
+            uploads/
+            prompts/
+              pet_20260523_0efde823/
+              pet_20260523_0fb31f9d/
+              pet_20260523_3ecaea25/
+              pet_20260523_545808b3/
+              pet_20260523_69799332/
+              pet_20260523_81a9e703/
+              pet_20260523_b07634aa/
+              pet_20260523_ce4a5e39/
+              pet_20260523_d078bc51/
+              pet_20260523_d3eabe70/
+              pet_20260523_f3c30885/
+              pet_20260523_f6dc1975/
+              pet_20260524_8a3d5037/
+              pet_20260524_bed28fd6/
+              pet_20260524_f2f06b8b/
+              pets/
+
+================================================================================
+Python 文件 (.py) 共 60 个
+================================================================================
+_scan_temp.py
+zijie\字节\02-项目代码\src\desktop\app\__init__.py
+zijie\字节\02-项目代码\src\desktop\app\behavior_timer.py
+zijie\字节\02-项目代码\src\desktop\app\bubble.py
+zijie\字节\02-项目代码\src\desktop\app\chat_dialog.py
+zijie\字节\02-项目代码\src\desktop\app\flask_launcher.py
+zijie\字节\02-项目代码\src\desktop\app\pet_window.py
+zijie\字节\02-项目代码\src\desktop\app\presets.py
+zijie\字节\02-项目代码\src\desktop\app\quick_chat_bubble.py
+zijie\字节\02-项目代码\src\desktop\app\state_client.py
+zijie\字节\02-项目代码\src\desktop\app\thought_templates.py
+zijie\字节\02-项目代码\src\desktop\app\tray.py
+zijie\字节\02-项目代码\src\desktop\main.py
+zijie\字节\02-项目代码\src\desktop\settings_loader.py
+zijie\字节\02-项目代码\src\web\agents\__init__.py
+zijie\字节\02-项目代码\src\web\agents\chat_agent.py
+zijie\字节\02-项目代码\src\web\agents\llm_client.py
+zijie\字节\02-项目代码\src\web\agents\persona_agent.py
+zijie\字节\02-项目代码\src\web\agents\question_agent.py
+zijie\字节\02-项目代码\src\web\agents\refine_agent.py
+zijie\字节\02-项目代码\src\web\agents\vision_agent.py
+zijie\字节\02-项目代码\src\web\app.py
+zijie\字节\02-项目代码\src\web\chat_memory.py
+zijie\字节\02-项目代码\src\web\config.py
+zijie\字节\02-项目代码\src\web\desktop_api\__init__.py
+zijie\字节\02-项目代码\src\web\desktop_api\behavior_scheduler.py
+zijie\字节\02-项目代码\src\web\desktop_api\sse_broker.py
+zijie\字节\02-项目代码\src\web\desktop_api\state_store.py
+zijie\字节\02-项目代码\src\web\garden_state.py
+zijie\字节\02-项目代码\src\web\mock_data\__init__.py
+zijie\字节\02-项目代码\src\web\mock_data\critical.py
+zijie\字节\02-项目代码\src\web\mock_data\healthy.py
+zijie\字节\02-项目代码\src\web\mock_data\mild.py
+zijie\字节\02-项目代码\src\web\mock_data\moderate.py
+zijie\字节\02-项目代码\src\web\mock_data\severe.py
+zijie\字节\02-项目代码\src\web\personality_presets.py
+zijie\字节\02-项目代码\src\web\pet_factory.py
+zijie\字节\02-项目代码\src\web\static\images\pets\generate_pets.py
+zijie\字节\03-测试与质量\tests\_paths.py
+zijie\字节\03-测试与质量\tests\test_chat_memory.py
+zijie\字节\03-测试与质量\tests\test_pet_factory.py
+zijie\字节\03-测试与质量\tests\test_prompts.py
+zijie\字节\03-测试与质量\tests\test_routes.py
+zijie\字节\05-原始归档\agent0\plant_doctor\agents\__init__.py
+zijie\字节\05-原始归档\agent0\plant_doctor\agents\llm_client.py
+zijie\字节\05-原始归档\agent0\plant_doctor\agents\persona_agent.py
+zijie\字节\05-原始归档\agent0\plant_doctor\agents\question_agent.py
+zijie\字节\05-原始归档\agent0\plant_doctor\agents\refine_agent.py
+zijie\字节\05-原始归档\agent0\plant_doctor\agents\tts_agent.py
+zijie\字节\05-原始归档\agent0\plant_doctor\agents\vision_agent.py
+zijie\字节\05-原始归档\agent0\plant_doctor\app.py
+zijie\字节\05-原始归档\agent0\plant_doctor\config.py
+zijie\字节\05-原始归档\agent0\plant_doctor\mock_data\__init__.py
+zijie\字节\05-原始归档\agent0\plant_doctor\mock_data\critical.py
+zijie\字节\05-原始归档\agent0\plant_doctor\mock_data\healthy.py
+zijie\字节\05-原始归档\agent0\plant_doctor\mock_data\mild.py
+zijie\字节\05-原始归档\agent0\plant_doctor\mock_data\moderate.py
+zijie\字节\05-原始归档\agent0\plant_doctor\mock_data\severe.py
+zijie\字节\05-原始归档\agentA\plant_doctor\agents\__init__.py
+zijie\字节\05-原始归档\agentA\plant_doctor\test_prompts.py
+
+================================================================================
+配置文件 (.json/.yaml/.yml/.cfg/.ini/.toml) 共 28 个
+================================================================================
+zijie\字节\02-项目代码\examples\test_state.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260523_0efde823.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260523_0fb31f9d.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260523_3ecaea25.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260523_69799332.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260523_81a9e703.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260523_ce4a5e39.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260523_f3c30885.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260524_8a3d5037.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260524_f2f06b8b.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\test_pet_1779584656.json
+zijie\字节\02-项目代码\src\web\data\garden_state.json
+zijie\字节\02-项目代码\src\web\settings.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_0efde823\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_0fb31f9d\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_3ecaea25\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_545808b3\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_69799332\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_81a9e703\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_b07634aa\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_ce4a5e39\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_d078bc51\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_d3eabe70\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_f3c30885\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_f6dc1975\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260524_8a3d5037\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260524_bed28fd6\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260524_f2f06b8b\manifest.json
+
+================================================================================
+Batch 文件 (.bat) 共 2 个
+================================================================================
+zijie\字节\02-项目代码\src\web\start.bat
+一键启动.bat
+
+================================================================================
+Spec 文件 (.spec) 共 1 个
+================================================================================
+zijie\字节\02-项目代码\PlantPet.spec
+
+================================================================================
+前端文件 (JS/HTML/CSS/JSX/TSX/Vue/TS) 共 20 个
+================================================================================
+zijie\字节\02-项目代码\add_cache_buster.js
+zijie\字节\02-项目代码\assets\pitch_deck.html
+zijie\字节\02-项目代码\assets\poster.html
+zijie\字节\02-项目代码\src\web\static\css\style.css
+zijie\字节\02-项目代码\src\web\static\js\app.js
+zijie\字节\02-项目代码\src\web\static\js\data.js
+zijie\字节\02-项目代码\src\web\static\js\state.js
+zijie\字节\02-项目代码\src\web\static\js\ui.js
+zijie\字节\02-项目代码\src\web\static\js\utils.js
+zijie\字节\02-项目代码\src\web\templates\index.html
+zijie\字节\02-项目代码\tools\add_cache_buster.js
+zijie\字节\02-项目代码\tools\check_ids.js
+zijie\字节\02-项目代码\tools\check_ids_all.js
+zijie\字节\02-项目代码\tools\check_ids_comments.js
+zijie\字节\02-项目代码\tools\check_weather.js
+zijie\字节\05-原始归档\agent0\plant_doctor\static\css\style.css
+zijie\字节\05-原始归档\agent0\plant_doctor\static\js\app.js
+zijie\字节\05-原始归档\agent0\plant_doctor\templates\index.html
+zijie\字节\05-原始归档\agentD\pitch_deck\index.html
+zijie\字节\05-原始归档\agentD\poster\index.html
+
+================================================================================
+所有项目文件（排除虚拟环境）共 223 个
+================================================================================
+_scan_temp.py
+zijie\Menu
+zijie\Open
+zijie\Quick
+zijie\Right-click
+zijie\字节\.gitignore
+zijie\字节\01-项目总览\unique_pet_generation_plan.md
+zijie\字节\01-项目总览\产品方案与需求.md
+zijie\字节\01-项目总览\优化设计文档.md
+zijie\字节\01-项目总览\合并工作日志.md
+zijie\字节\01-项目总览\快速启动指南.md
+zijie\字节\01-项目总览\技术架构与API规范.md
+zijie\字节\01-项目总览\风险分析与时间规划.md
+zijie\字节\02-项目代码\.gitignore
+zijie\字节\02-项目代码\PlantPet.spec
+zijie\字节\02-项目代码\README.md
+zijie\字节\02-项目代码\add_cache_buster.js
+zijie\字节\02-项目代码\assets\pitch_deck.html
+zijie\字节\02-项目代码\assets\poster.html
+zijie\字节\02-项目代码\docs\demo\demo_script.md
+zijie\字节\02-项目代码\docs\demo\pitch_deck.md
+zijie\字节\02-项目代码\docs\demo\qna.md
+zijie\字节\02-项目代码\docs\design\OPTIMIZATION_DESIGN.md
+zijie\字节\02-项目代码\examples\test_state.json
+zijie\字节\02-项目代码\src\desktop\app\__init__.py
+zijie\字节\02-项目代码\src\desktop\app\behavior_timer.py
+zijie\字节\02-项目代码\src\desktop\app\bubble.py
+zijie\字节\02-项目代码\src\desktop\app\chat_dialog.py
+zijie\字节\02-项目代码\src\desktop\app\flask_launcher.py
+zijie\字节\02-项目代码\src\desktop\app\pet_window.py
+zijie\字节\02-项目代码\src\desktop\app\presets.py
+zijie\字节\02-项目代码\src\desktop\app\quick_chat_bubble.py
+zijie\字节\02-项目代码\src\desktop\app\state_client.py
+zijie\字节\02-项目代码\src\desktop\app\thought_templates.py
+zijie\字节\02-项目代码\src\desktop\app\tray.py
+zijie\字节\02-项目代码\src\desktop\main.py
+zijie\字节\02-项目代码\src\desktop\requirements.txt
+zijie\字节\02-项目代码\src\desktop\settings_loader.py
+zijie\字节\02-项目代码\src\web\.env
+zijie\字节\02-项目代码\src\web\.env.example
+zijie\字节\02-项目代码\src\web\README.md
+zijie\字节\02-项目代码\src\web\agents\__init__.py
+zijie\字节\02-项目代码\src\web\agents\chat_agent.py
+zijie\字节\02-项目代码\src\web\agents\llm_client.py
+zijie\字节\02-项目代码\src\web\agents\persona_agent.py
+zijie\字节\02-项目代码\src\web\agents\prompts\chat_system.md
+zijie\字节\02-项目代码\src\web\agents\prompts\persona_system.md
+zijie\字节\02-项目代码\src\web\agents\prompts\question_system.md
+zijie\字节\02-项目代码\src\web\agents\prompts\refine_system.md
+zijie\字节\02-项目代码\src\web\agents\prompts\vision_system.md
+zijie\字节\02-项目代码\src\web\agents\question_agent.py
+zijie\字节\02-项目代码\src\web\agents\refine_agent.py
+zijie\字节\02-项目代码\src\web\agents\vision_agent.py
+zijie\字节\02-项目代码\src\web\app.py
+zijie\字节\02-项目代码\src\web\chat_memory.py
+zijie\字节\02-项目代码\src\web\config.py
+zijie\字节\02-项目代码\src\web\data\chat_memories\.gitkeep
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260523_0efde823.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260523_0fb31f9d.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260523_3ecaea25.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260523_69799332.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260523_81a9e703.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260523_ce4a5e39.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260523_f3c30885.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260524_8a3d5037.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260524_f2f06b8b.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\test_pet_1779584656.json
+zijie\字节\02-项目代码\src\web\data\garden_state.json
+zijie\字节\02-项目代码\src\web\desktop_api\__init__.py
+zijie\字节\02-项目代码\src\web\desktop_api\behavior_scheduler.py
+zijie\字节\02-项目代码\src\web\desktop_api\sse_broker.py
+zijie\字节\02-项目代码\src\web\desktop_api\state_store.py
+zijie\字节\02-项目代码\src\web\flask-5001.err.log
+zijie\字节\02-项目代码\src\web\flask-5001.out.log
+zijie\字节\02-项目代码\src\web\flask-5010.err.log
+zijie\字节\02-项目代码\src\web\flask-5010.out.log
+zijie\字节\02-项目代码\src\web\garden_state.py
+zijie\字节\02-项目代码\src\web\mock_data\__init__.py
+zijie\字节\02-项目代码\src\web\mock_data\critical.py
+zijie\字节\02-项目代码\src\web\mock_data\healthy.py
+zijie\字节\02-项目代码\src\web\mock_data\mild.py
+zijie\字节\02-项目代码\src\web\mock_data\moderate.py
+zijie\字节\02-项目代码\src\web\mock_data\severe.py
+zijie\字节\02-项目代码\src\web\personality_presets.py
+zijie\字节\02-项目代码\src\web\pet_factory.py
+zijie\字节\02-项目代码\src\web\requirements.txt
+zijie\字节\02-项目代码\src\web\settings.json
+zijie\字节\02-项目代码\src\web\start.bat
+zijie\字节\02-项目代码\src\web\start.bat.bak
+zijie\字节\02-项目代码\src\web\static\audio\.gitkeep
+zijie\字节\02-项目代码\src\web\static\css\style.css
+zijie\字节\02-项目代码\src\web\static\generated_pets\.gitkeep
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_0efde823\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_0fb31f9d\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_3ecaea25\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_545808b3\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_69799332\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_81a9e703\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_b07634aa\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_ce4a5e39\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_d078bc51\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_d3eabe70\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_f3c30885\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_f6dc1975\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260524_8a3d5037\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260524_bed28fd6\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260524_f2f06b8b\manifest.json
+zijie\字节\02-项目代码\src\web\static\images\pets\generate_pets.py
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_cacty.png
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_pothos_drag.gif
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_pothos_dying.gif
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_pothos_happy.gif
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_pothos_sad.gif
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_pothos_sick.gif
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_pothos_sleepy.gif
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_succy.png
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_succy_drag.gif
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_succy_happy.gif
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_succy_sad.gif
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_succy_sick.gif
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_succy_sleepy.gif
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_succy_thirsty.gif
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_sunny.png
+zijie\字节\02-项目代码\src\web\static\images\pets\status_happy.png
+zijie\字节\02-项目代码\src\web\static\images\pets\status_sad.png
+zijie\字节\02-项目代码\src\web\static\images\pets\status_sick.png
+zijie\字节\02-项目代码\src\web\static\images\pets\status_sleepy.png
+zijie\字节\02-项目代码\src\web\static\images\pets\status_thirsty.png
+zijie\字节\02-项目代码\src\web\static\js\app.js
+zijie\字节\02-项目代码\src\web\static\js\data.js
+zijie\字节\02-项目代码\src\web\static\js\state.js
+zijie\字节\02-项目代码\src\web\static\js\ui.js
+zijie\字节\02-项目代码\src\web\static\js\utils.js
+zijie\字节\02-项目代码\src\web\static\uploads\.gitkeep
+zijie\字节\02-项目代码\src\web\static\uploads\09aecc5f-863e-456b-8ebd-5527eae7fdac_images.webp
+zijie\字节\02-项目代码\src\web\static\uploads\0aea2583-5014-4a0a-b47d-134fdba067d2_79a526fe-b548-44ba-b6e2-cfa08c9c1b81.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\33d6b03f-7ac0-4627-be96-90085c2c034f__20260523103804_16_795.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\3ca065f8-5bc6-4f7a-9ccc-c8c57c0eee07_images.webp
+zijie\字节\02-项目代码\src\web\static\uploads\47eff06b-a66e-451b-8fbe-3317b902f2d2_79a526fe-b548-44ba-b6e2-cfa08c9c1b81.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\55c673e3-3c0f-4de8-8806-8e198defeffc__20260523103804_16_795.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\616da3e4-594a-4376-86d5-4bd6f2452ae6_images.webp
+zijie\字节\02-项目代码\src\web\static\uploads\7015ebbd-54a2-44f3-ac33-b07324936241_79a526fe-b548-44ba-b6e2-cfa08c9c1b81.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\816aee62-a32a-4bf9-bc4f-3ecc616c9262_images.webp
+zijie\字节\02-项目代码\src\web\static\uploads\8380b6a3-165f-46a1-81ed-ce8eab8788b2_images.webp
+zijie\字节\02-项目代码\src\web\static\uploads\89c10be4-7525-4aed-9169-39cfdaa79ec4_79a526fe-b548-44ba-b6e2-cfa08c9c1b81.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\a16c8643-c705-421e-93f2-fb9529a30f9a_images.webp
+zijie\字节\02-项目代码\src\web\static\uploads\af023a3e-716b-43d0-97c7-9ab7dff277dd__20260523103804_16_795.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\c70ff84e-3b9b-4ad7-a466-1ad2c938e7fd_image.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\c7c48252-d708-42af-bf07-4f5a78c8ab4b_7ae33632babfbe5a9580046d80aaa017.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\c7e8be8f-4bf2-4c49-8088-144736fd8d84_images.webp
+zijie\字节\02-项目代码\src\web\static\uploads\cbc50552-5ecf-469f-bfe6-ea552566ee4a_79a526fe-b548-44ba-b6e2-cfa08c9c1b81.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\cd6628f2-50c4-40c0-b874-90fb40f036a9__20260523103804_16_795.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\cfd20bb0-6c33-454d-8ff1-a8848b3b8f3a_79a526fe-b548-44ba-b6e2-cfa08c9c1b81.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\ddd7b7ba-438d-49c9-a7b0-da569db186ef__20260523103804_16_795.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\edbfb6c8-6625-461e-b561-d614e45e8645__20260523103804_16_795.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\f2fcf4af-9c84-4e73-8e4d-9005a90ad0db_images.webp
+zijie\字节\02-项目代码\src\web\static\uploads\f75e94e6-17f5-4e9b-bd85-b8c69c61cb7b__20260523103804_16_795.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\f777664f-117b-496d-a408-e16cdf2088c5_image.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\f982d8c8-b41b-4e07-b856-d55f31ccd7d1_images.webp
+zijie\字节\02-项目代码\src\web\templates\index.html
+zijie\字节\02-项目代码\tools\add_cache_buster.js
+zijie\字节\02-项目代码\tools\check_ids.js
+zijie\字节\02-项目代码\tools\check_ids_all.js
+zijie\字节\02-项目代码\tools\check_ids_comments.js
+zijie\字节\02-项目代码\tools\check_weather.js
+zijie\字节\03-测试与质量\reports\test_report.md
+zijie\字节\03-测试与质量\tests\_paths.py
+zijie\字节\03-测试与质量\tests\test_chat_memory.py
+zijie\字节\03-测试与质量\tests\test_pet_factory.py
+zijie\字节\03-测试与质量\tests\test_prompts.py
+zijie\字节\03-测试与质量\tests\test_routes.py
+zijie\字节\05-原始归档\agent0\plant_doctor\.env.example
+zijie\字节\05-原始归档\agent0\plant_doctor\AgentC_工作日志.md
+zijie\字节\05-原始归档\agent0\plant_doctor\README.md
+zijie\字节\05-原始归档\agent0\plant_doctor\agents\__init__.py
+zijie\字节\05-原始归档\agent0\plant_doctor\agents\llm_client.py
+zijie\字节\05-原始归档\agent0\plant_doctor\agents\persona_agent.py
+zijie\字节\05-原始归档\agent0\plant_doctor\agents\prompts\persona_system.md
+zijie\字节\05-原始归档\agent0\plant_doctor\agents\prompts\question_system.md
+zijie\字节\05-原始归档\agent0\plant_doctor\agents\prompts\refine_system.md
+zijie\字节\05-原始归档\agent0\plant_doctor\agents\prompts\vision_system.md
+zijie\字节\05-原始归档\agent0\plant_doctor\agents\question_agent.py
+zijie\字节\05-原始归档\agent0\plant_doctor\agents\refine_agent.py
+zijie\字节\05-原始归档\agent0\plant_doctor\agents\tts_agent.py
+zijie\字节\05-原始归档\agent0\plant_doctor\agents\vision_agent.py
+zijie\字节\05-原始归档\agent0\plant_doctor\app.py
+zijie\字节\05-原始归档\agent0\plant_doctor\config.py
+zijie\字节\05-原始归档\agent0\plant_doctor\docs\demo_script.md
+zijie\字节\05-原始归档\agent0\plant_doctor\docs\pitch_deck.md
+zijie\字节\05-原始归档\agent0\plant_doctor\docs\qna.md
+zijie\字节\05-原始归档\agent0\plant_doctor\mock_data\__init__.py
+zijie\字节\05-原始归档\agent0\plant_doctor\mock_data\critical.py
+zijie\字节\05-原始归档\agent0\plant_doctor\mock_data\healthy.py
+zijie\字节\05-原始归档\agent0\plant_doctor\mock_data\mild.py
+zijie\字节\05-原始归档\agent0\plant_doctor\mock_data\moderate.py
+zijie\字节\05-原始归档\agent0\plant_doctor\mock_data\severe.py
+zijie\字节\05-原始归档\agent0\plant_doctor\requirements.txt
+zijie\字节\05-原始归档\agent0\plant_doctor\static\css\style.css
+zijie\字节\05-原始归档\agent0\plant_doctor\static\js\app.js
+zijie\字节\05-原始归档\agent0\plant_doctor\static\uploads\63897146-361f-4ccf-a074-0bca86db7a9f_test.jpg
+zijie\字节\05-原始归档\agent0\plant_doctor\static\uploads\7dadb4b0-e69d-4fbe-849c-ffa965c0fe9d_test.jpg
+zijie\字节\05-原始归档\agent0\plant_doctor\static\uploads\a24ea6a9-3b59-4cfa-b1c7-b14da75886ec_test.jpg
+zijie\字节\05-原始归档\agent0\plant_doctor\templates\index.html
+zijie\字节\05-原始归档\agent0\工作日志.md
+zijie\字节\05-原始归档\agentA\plant_doctor\agents\__init__.py
+zijie\字节\05-原始归档\agentA\plant_doctor\agents\prompts\persona_system.md
+zijie\字节\05-原始归档\agentA\plant_doctor\agents\prompts\question_system.md
+zijie\字节\05-原始归档\agentA\plant_doctor\agents\prompts\refine_system.md
+zijie\字节\05-原始归档\agentA\plant_doctor\agents\prompts\vision_system.md
+zijie\字节\05-原始归档\agentA\plant_doctor\test_prompts.py
+zijie\字节\05-原始归档\agentA\plant_doctor\test_report.md
+zijie\字节\05-原始归档\agentA\工作日志.md
+zijie\字节\05-原始归档\agentB\工作日志.md
+zijie\字节\05-原始归档\agentC\工作日志.md
+zijie\字节\05-原始归档\agentD\README.md
+zijie\字节\05-原始归档\agentD\docs\demo_script.md
+zijie\字节\05-原始归档\agentD\docs\qna.md
+zijie\字节\05-原始归档\agentD\pitch_deck\index.html
+zijie\字节\05-原始归档\agentD\poster\index.html
+zijie\字节\05-原始归档\agentD\工作日志.md
+zijie\字节\05-原始归档\总工作日志.md
+一键启动.bat
+一键启动.bat.bak
+
+================================================================================
+SRC 目录下文件 共 136 个
+================================================================================
+zijie\字节\02-项目代码\src\desktop\app\__init__.py
+zijie\字节\02-项目代码\src\desktop\app\behavior_timer.py
+zijie\字节\02-项目代码\src\desktop\app\bubble.py
+zijie\字节\02-项目代码\src\desktop\app\chat_dialog.py
+zijie\字节\02-项目代码\src\desktop\app\flask_launcher.py
+zijie\字节\02-项目代码\src\desktop\app\pet_window.py
+zijie\字节\02-项目代码\src\desktop\app\presets.py
+zijie\字节\02-项目代码\src\desktop\app\quick_chat_bubble.py
+zijie\字节\02-项目代码\src\desktop\app\state_client.py
+zijie\字节\02-项目代码\src\desktop\app\thought_templates.py
+zijie\字节\02-项目代码\src\desktop\app\tray.py
+zijie\字节\02-项目代码\src\desktop\main.py
+zijie\字节\02-项目代码\src\desktop\requirements.txt
+zijie\字节\02-项目代码\src\desktop\settings_loader.py
+zijie\字节\02-项目代码\src\web\.env
+zijie\字节\02-项目代码\src\web\.env.example
+zijie\字节\02-项目代码\src\web\README.md
+zijie\字节\02-项目代码\src\web\agents\__init__.py
+zijie\字节\02-项目代码\src\web\agents\chat_agent.py
+zijie\字节\02-项目代码\src\web\agents\llm_client.py
+zijie\字节\02-项目代码\src\web\agents\persona_agent.py
+zijie\字节\02-项目代码\src\web\agents\prompts\chat_system.md
+zijie\字节\02-项目代码\src\web\agents\prompts\persona_system.md
+zijie\字节\02-项目代码\src\web\agents\prompts\question_system.md
+zijie\字节\02-项目代码\src\web\agents\prompts\refine_system.md
+zijie\字节\02-项目代码\src\web\agents\prompts\vision_system.md
+zijie\字节\02-项目代码\src\web\agents\question_agent.py
+zijie\字节\02-项目代码\src\web\agents\refine_agent.py
+zijie\字节\02-项目代码\src\web\agents\vision_agent.py
+zijie\字节\02-项目代码\src\web\app.py
+zijie\字节\02-项目代码\src\web\chat_memory.py
+zijie\字节\02-项目代码\src\web\config.py
+zijie\字节\02-项目代码\src\web\data\chat_memories\.gitkeep
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260523_0efde823.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260523_0fb31f9d.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260523_3ecaea25.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260523_69799332.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260523_81a9e703.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260523_ce4a5e39.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260523_f3c30885.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260524_8a3d5037.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\pet_20260524_f2f06b8b.json
+zijie\字节\02-项目代码\src\web\data\chat_memories\test_pet_1779584656.json
+zijie\字节\02-项目代码\src\web\data\garden_state.json
+zijie\字节\02-项目代码\src\web\desktop_api\__init__.py
+zijie\字节\02-项目代码\src\web\desktop_api\behavior_scheduler.py
+zijie\字节\02-项目代码\src\web\desktop_api\sse_broker.py
+zijie\字节\02-项目代码\src\web\desktop_api\state_store.py
+zijie\字节\02-项目代码\src\web\flask-5001.err.log
+zijie\字节\02-项目代码\src\web\flask-5001.out.log
+zijie\字节\02-项目代码\src\web\flask-5010.err.log
+zijie\字节\02-项目代码\src\web\flask-5010.out.log
+zijie\字节\02-项目代码\src\web\garden_state.py
+zijie\字节\02-项目代码\src\web\mock_data\__init__.py
+zijie\字节\02-项目代码\src\web\mock_data\critical.py
+zijie\字节\02-项目代码\src\web\mock_data\healthy.py
+zijie\字节\02-项目代码\src\web\mock_data\mild.py
+zijie\字节\02-项目代码\src\web\mock_data\moderate.py
+zijie\字节\02-项目代码\src\web\mock_data\severe.py
+zijie\字节\02-项目代码\src\web\personality_presets.py
+zijie\字节\02-项目代码\src\web\pet_factory.py
+zijie\字节\02-项目代码\src\web\requirements.txt
+zijie\字节\02-项目代码\src\web\settings.json
+zijie\字节\02-项目代码\src\web\start.bat
+zijie\字节\02-项目代码\src\web\start.bat.bak
+zijie\字节\02-项目代码\src\web\static\audio\.gitkeep
+zijie\字节\02-项目代码\src\web\static\css\style.css
+zijie\字节\02-项目代码\src\web\static\generated_pets\.gitkeep
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_0efde823\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_0fb31f9d\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_3ecaea25\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_545808b3\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_69799332\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_81a9e703\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_b07634aa\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_ce4a5e39\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_d078bc51\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_d3eabe70\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_f3c30885\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260523_f6dc1975\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260524_8a3d5037\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260524_bed28fd6\manifest.json
+zijie\字节\02-项目代码\src\web\static\generated_pets\pet_20260524_f2f06b8b\manifest.json
+zijie\字节\02-项目代码\src\web\static\images\pets\generate_pets.py
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_cacty.png
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_pothos_drag.gif
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_pothos_dying.gif
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_pothos_happy.gif
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_pothos_sad.gif
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_pothos_sick.gif
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_pothos_sleepy.gif
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_succy.png
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_succy_drag.gif
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_succy_happy.gif
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_succy_sad.gif
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_succy_sick.gif
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_succy_sleepy.gif
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_succy_thirsty.gif
+zijie\字节\02-项目代码\src\web\static\images\pets\pet_sunny.png
+zijie\字节\02-项目代码\src\web\static\images\pets\status_happy.png
+zijie\字节\02-项目代码\src\web\static\images\pets\status_sad.png
+zijie\字节\02-项目代码\src\web\static\images\pets\status_sick.png
+zijie\字节\02-项目代码\src\web\static\images\pets\status_sleepy.png
+zijie\字节\02-项目代码\src\web\static\images\pets\status_thirsty.png
+zijie\字节\02-项目代码\src\web\static\js\app.js
+zijie\字节\02-项目代码\src\web\static\js\data.js
+zijie\字节\02-项目代码\src\web\static\js\state.js
+zijie\字节\02-项目代码\src\web\static\js\ui.js
+zijie\字节\02-项目代码\src\web\static\js\utils.js
+zijie\字节\02-项目代码\src\web\static\uploads\.gitkeep
+zijie\字节\02-项目代码\src\web\static\uploads\09aecc5f-863e-456b-8ebd-5527eae7fdac_images.webp
+zijie\字节\02-项目代码\src\web\static\uploads\0aea2583-5014-4a0a-b47d-134fdba067d2_79a526fe-b548-44ba-b6e2-cfa08c9c1b81.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\33d6b03f-7ac0-4627-be96-90085c2c034f__20260523103804_16_795.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\3ca065f8-5bc6-4f7a-9ccc-c8c57c0eee07_images.webp
+zijie\字节\02-项目代码\src\web\static\uploads\47eff06b-a66e-451b-8fbe-3317b902f2d2_79a526fe-b548-44ba-b6e2-cfa08c9c1b81.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\55c673e3-3c0f-4de8-8806-8e198defeffc__20260523103804_16_795.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\616da3e4-594a-4376-86d5-4bd6f2452ae6_images.webp
+zijie\字节\02-项目代码\src\web\static\uploads\7015ebbd-54a2-44f3-ac33-b07324936241_79a526fe-b548-44ba-b6e2-cfa08c9c1b81.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\816aee62-a32a-4bf9-bc4f-3ecc616c9262_images.webp
+zijie\字节\02-项目代码\src\web\static\uploads\8380b6a3-165f-46a1-81ed-ce8eab8788b2_images.webp
+zijie\字节\02-项目代码\src\web\static\uploads\89c10be4-7525-4aed-9169-39cfdaa79ec4_79a526fe-b548-44ba-b6e2-cfa08c9c1b81.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\a16c8643-c705-421e-93f2-fb9529a30f9a_images.webp
+zijie\字节\02-项目代码\src\web\static\uploads\af023a3e-716b-43d0-97c7-9ab7dff277dd__20260523103804_16_795.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\c70ff84e-3b9b-4ad7-a466-1ad2c938e7fd_image.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\c7c48252-d708-42af-bf07-4f5a78c8ab4b_7ae33632babfbe5a9580046d80aaa017.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\c7e8be8f-4bf2-4c49-8088-144736fd8d84_images.webp
+zijie\字节\02-项目代码\src\web\static\uploads\cbc50552-5ecf-469f-bfe6-ea552566ee4a_79a526fe-b548-44ba-b6e2-cfa08c9c1b81.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\cd6628f2-50c4-40c0-b874-90fb40f036a9__20260523103804_16_795.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\cfd20bb0-6c33-454d-8ff1-a8848b3b8f3a_79a526fe-b548-44ba-b6e2-cfa08c9c1b81.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\ddd7b7ba-438d-49c9-a7b0-da569db186ef__20260523103804_16_795.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\edbfb6c8-6625-461e-b561-d614e45e8645__20260523103804_16_795.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\f2fcf4af-9c84-4e73-8e4d-9005a90ad0db_images.webp
+zijie\字节\02-项目代码\src\web\static\uploads\f75e94e6-17f5-4e9b-bd85-b8c69c61cb7b__20260523103804_16_795.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\f777664f-117b-496d-a408-e16cdf2088c5_image.jpg
+zijie\字节\02-项目代码\src\web\static\uploads\f982d8c8-b41b-4e07-b856-d55f31ccd7d1_images.webp
+zijie\字节\02-项目代码\src\web\templates\index.html

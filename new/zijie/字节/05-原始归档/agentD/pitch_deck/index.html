@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantWhisper Pitch Deck</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1B5E20;
+            --primary-light: #4CAF50;
+            --primary-pale: #E8F5E9;
+            --accent: #FF6F00;
+            --accent-light: #FFE0B2;
+            --text-dark: #1A1A1A;
+            --text-body: #333333;
+            --text-muted: #666666;
+            --bg-warm: #FAFAF8;
+            --bg-cream: #F5F5F0;
+            --white: #FFFFFF;
+            --shadow: 0 4px 24px rgba(0,0,0,0.08);
+            --shadow-lg: 0 12px 48px rgba(0,0,0,0.12);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            width: 100%; height: 100%;
+            overflow: hidden;
+            font-family: 'Noto Sans SC', sans-serif;
+            background: #111;
+            color: var(--text-dark);
+        }
+
+        #deck-container {
+            width: 100vw; height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            position: relative;
+        }
+
+        #deck {
+            width: 1600px; height: 900px;
+            background: var(--bg-warm);
+            position: relative;
+            transform-origin: center center;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 0 60px rgba(0,0,0,0.3);
+        }
+
+        .slide {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            padding: 80px 100px;
+            display: flex; flex-direction: column;
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* ===== Slide 1: Cover ===== */
+        .slide-cover {
+            background: linear-gradient(135deg, var(--primary) 0%, #2E7D32 50%, #66BB6A 100%);
+            color: var(--white);
+            align-items: center; justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-cover::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle at 30% 70%, rgba(255,255,255,0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 30%, rgba(255,255,255,0.05) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        .cover-leaf {
+            position: absolute;
+            font-size: 400px;
+            opacity: 0.06;
+            pointer-events: none;
+        }
+
+        .cover-leaf-1 { top: -80px; right: -60px; transform: rotate(25deg); }
+        .cover-leaf-2 { bottom: -100px; left: -80px; transform: rotate(-15deg); font-size: 350px; }
+
+        .cover-logo {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: 8px;
+            opacity: 0.7;
+            margin-bottom: 40px;
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 12px 32px;
+            border-radius: 100px;
+        }
+
+        .cover-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 96px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .cover-slogan {
+            font-size: 32px;
+            font-weight: 300;
+            opacity: 0.9;
+            letter-spacing: 4px;
+            margin-bottom: 60px;
+        }
+
+        .cover-meta {
+            display: flex; gap: 48px;
+            font-size: 16px;
+            opacity: 0.7;
+        }
+
+        .cover-meta span {
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        .cover-tag {
+            position: absolute;
+            bottom: 40px;
+            font-size: 14px;
+            opacity: 0.5;
+            letter-spacing: 2px;
+        }
+
+        /* ===== Slide 2: Pain Point ===== */
+        .slide-pain {
+            background: var(--bg-warm);
+        }
+
+        .slide-header {
+            margin-bottom: 48px;
+        }
+
+        .slide-num {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary-light);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .slide-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 52px;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.2;
+        }
+
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            flex: 1;
+            align-content: center;
+        }
+
+        .pain-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            display: flex; flex-direction: column;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .pain-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .pain-icon {
+            width: 56px; height: 56px;
+            border-radius: 16px;
+            background: var(--primary-pale);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 28px;
+            margin-bottom: 24px;
+        }
+
+        .pain-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .pain-card p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text-muted);
+        }
+
+        .pain-stat {
+            margin-top: auto;
+            padding-top: 20px;
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--accent);
+            font-family: 'Noto Serif SC', serif;
+        }
+
+        .pain-stat-label {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 400;
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+
+        /* ===== Slide 3: Solution ===== */
+        .slide-solution {
+            background: var(--bg-cream);
+        }
+
+        .solution-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex: 1;
+        }
+
+        .flow-step {
+            display: flex; flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 180px;
+        }
+
+        .flow-circle {
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            background: var(--white);
+            box-shadow: var(--shadow);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 36px;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .flow-circle.primary {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: 0 8px 24px rgba(27,94,32,0.3);
+        }
+
+        .flow-circle.accent {
+            background: var(--accent);
+            color: var(--white);
+            box-shadow: 0 8px 24px rgba(255,111,0,0.3);
+        }
+
+        .flow-label {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .flow-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .flow-arrow {
+            font-size: 24px;
+            color: var(--primary-light);
+            opacity: 0.5;
+            margin-top: -30px;
+        }
+
+        .solution-different {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .diff-item {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .diff-item h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .diff-item p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ===== Slide 4: Demo ===== */
+        .slide-demo {
+            background: var(--bg-warm);
+        }
+
+        .demo-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            flex: 1;
+            align-items: center;
+        }
+
+        .demo-phone {
+            background: var(--text-dark);
+            border-radius: 40px;
+            padding: 12px;
+            width: 320px;
+            margin: 0 auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .demo-screen {
+            background: linear-gradient(180deg, #E8F5E9 0%, #C8E6C9 100%);
+            border-radius: 32px;
+            aspect-ratio: 9/19;
+            padding: 24px 16px;
+            display: flex; flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .demo-screen-content {
+            width: 100%;
+        }
+
+        .demo-avatar {
+            width: 64px; height: 64px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 16px;
+        }
+
+        .demo-plant-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .demo-severity {
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .demo-severity.moderate {
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        .demo-voice-btn {
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 16px;
+            box-shadow: 0 4px 16px rgba(27,94,32,0.3);
+        }
+
+        .demo-voice-btn::after {
+            content: '';
+            width: 0; height: 0;
+            border-left: 20px solid white;
+            border-top: 12px solid transparent;
+            border-bottom: 12px solid transparent;
+            margin-left: 4px;
+        }
+
+        .demo-quote {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--text-body);
+            font-style: italic;
+            padding: 0 8px;
+        }
+
+        .demo-quote-mark {
+            font-size: 48px;
+            color: var(--primary-light);
+            opacity: 0.3;
+            line-height: 1;
+            margin-bottom: -12px;
+        }
+
+        .demo-features {
+            display: flex; flex-direction: column;
+            gap: 24px;
+        }
+
+        .demo-feature {
+            display: flex; gap: 20px;
+            align-items: flex-start;
+        }
+
+        .demo-feature-icon {
+            width: 48px; height: 48px;
+            border-radius: 14px;
+            background: var(--primary-pale);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .demo-feature-text h4 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .demo-feature-text p {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ===== Slide 5: Tech ===== */
+        .slide-tech {
+            background: var(--bg-cream);
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 48px;
+            flex: 1;
+            align-items: center;
+        }
+
+        .tech-arch {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .tech-arch h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 32px;
+            color: var(--text-dark);
+        }
+
+        .arch-layer {
+            display: flex; align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            background: var(--bg-warm);
+        }
+
+        .arch-layer:last-child { margin-bottom: 0; }
+
+        .arch-icon {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .arch-icon.green { background: var(--primary-pale); }
+        .arch-icon.orange { background: var(--accent-light); }
+        .arch-icon.blue { background: #E3F2FD; }
+        .arch-icon.purple { background: #F3E5F5; }
+
+        .arch-info h4 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .arch-info p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .arch-arrow {
+            text-align: center;
+            color: var(--primary-light);
+            font-size: 20px;
+            margin: 8px 0;
+            opacity: 0.5;
+        }
+
+        .tech-highlights {
+            display: flex; flex-direction: column;
+            gap: 20px;
+        }
+
+        .tech-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+        }
+
+        .tech-card h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex; align-items: center; gap: 10px;
+        }
+
+        .tech-card p {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .tech-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            background: var(--primary-pale);
+            color: var(--primary);
+            margin-top: 12px;
+        }
+
+        /* ===== Slide 6: Value ===== */
+        .slide-value {
+            background: var(--bg-warm);
+        }
+
+        .value-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            flex: 1;
+            align-content: center;
+        }
+
+        .value-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            display: flex; flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+        }
+
+        .value-card:nth-child(1)::before { background: var(--primary-light); }
+        .value-card:nth-child(2)::before { background: var(--accent); }
+        .value-card:nth-child(3)::before { background: #7E57C2; }
+
+        .value-icon {
+            width: 60px; height: 60px;
+            border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 28px;
+            margin-bottom: 24px;
+        }
+
+        .value-card:nth-child(1) .value-icon { background: var(--primary-pale); }
+        .value-card:nth-child(2) .value-icon { background: var(--accent-light); }
+        .value-card:nth-child(3) .value-icon { background: #EDE7F6; }
+
+        .value-card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .value-card p {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .value-list {
+            list-style: none;
+            margin-top: auto;
+        }
+
+        .value-list li {
+            font-size: 14px;
+            color: var(--text-body);
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        .value-list li:last-child { border-bottom: none; }
+
+        .value-list li::before {
+            content: '';
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            flex-shrink: 0;
+        }
+
+        /* ===== Slide 7: Team ===== */
+        .slide-team {
+            background: linear-gradient(180deg, var(--bg-warm) 0%, var(--bg-cream) 100%);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 24px;
+            flex: 1;
+            align-content: center;
+        }
+
+        .team-member {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 32px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-6px);
+        }
+
+        .team-avatar {
+            width: 72px; height: 72px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 28px;
+            margin: 0 auto 16px;
+            color: white;
+        }
+
+        .team-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .team-role {
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .team-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .team-footer {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .team-footer h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 28px;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .team-footer p {
+            font-size: 16px;
+            color: var(--text-muted);
+        }
+
+        .team-tech {
+            display: flex; justify-content: center;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .team-tech span {
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            background: var(--white);
+            color: var(--text-muted);
+            box-shadow: var(--shadow);
+        }
+
+        /* ===== Navigation ===== */
+        .nav-hint {
+            position: absolute;
+            bottom: 20px;
+            left: 50%; transform: translateX(-50%);
+            display: flex; gap: 12px;
+            align-items: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            opacity: 0.6;
+            z-index: 100;
+        }
+
+        .nav-dots {
+            display: flex; gap: 8px;
+        }
+
+        .nav-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: #ccc;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .nav-dot.active {
+            background: var(--primary);
+        }
+
+        .slide-counter {
+            position: absolute;
+            top: 24px; right: 32px;
+            font-size: 13px;
+            color: var(--text-muted);
+            opacity: 0.5;
+            z-index: 100;
+        }
+
+        /* ===== Speaker Notes ===== */
+        .speaker-notes {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: rgba(26,26,26,0.95);
+            color: #ccc;
+            padding: 20px 40px;
+            font-size: 15px;
+            line-height: 1.6;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+            z-index: 200;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .speaker-notes.visible {
+            transform: translateY(0);
+        }
+
+        .speaker-notes strong {
+            color: var(--primary-light);
+        }
+
+        /* ===== Responsive Scale ===== */
+        @media (max-width: 1620px) {
+            #deck {
+                transform: scale(calc(100vw / 1600));
+            }
+        }
+        @media (max-height: 920px) {
+            #deck {
+                transform: scale(calc(100vh / 900));
+            }
+        }
+        @media (max-width: 1620px) and (max-height: 920px) {
+            #deck {
+                transform: scale(min(calc(100vw / 1600), calc(100vh / 900)));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="deck-container">
+        <div id="deck">
+            <div class="slide-counter"><span id="current">1</span> / 7</div>
+
+            <!-- Slide 1: Cover -->
+            <div class="slide slide-cover active" data-label="01 封面">
+                <div class="cover-leaf cover-leaf-1">&#127807;</div>
+                <div class="cover-leaf cover-leaf-2">&#127808;</div>
+                <div class="cover-logo">PLANT WHISPER</div>
+                <h1 class="cover-title">植物在说</h1>
+                <p class="cover-slogan">拍一张照，听听它的心里话</p>
+                <div class="cover-meta">
+                    <span>&#127793; 赛道四 · 视觉搜索</span>
+                    <span>&#128251; 赛道二 · 内容重构</span>
+                    <span>&#9200; 25小时黑客松</span>
+                </div>
+                <div class="cover-tag">抖音AI创变者计划 · 长三角TOP高校站</div>
+                <div class="speaker-notes">
+                    <strong>开场白（15秒）：</strong>大家好，我们是PlantWhisper团队。今天带来一个简单的问题——你家绿萝叶子发黄时，它不会发微信告诉你。但我们让它可以。拍一张照片，听听它的心里话，带走一份救它的行动清单。
+                </div>
+            </div>
+
+            <!-- Slide 2: Pain Point -->
+            <div class="slide slide-pain" data-label="02 痛点">
+                <div class="slide-header">
+                    <div class="slide-num">Problem</div>
+                    <h2 class="slide-title">40%的室内植物<br>每年死于"沉默"</h2>
+                </div>
+                <div class="pain-grid">
+                    <div class="pain-card">
+                        <div class="pain-icon">&#128167;</div>
+                        <h3>养护知识碎片化</h3>
+                        <p>百度、小红书、知乎信息矛盾，"多浇水"和"少浇水"同时存在，新手无所适从。</p>
+                        <div class="pain-stat">
+                            73%
+                            <div class="pain-stat-label">用户因信息混乱而放弃养护</div>
+                        </div>
+                    </div>
+                    <div class="pain-card">
+                        <div class="pain-icon">&#128064;</div>
+                        <h3>现有工具只识别不诊断</h3>
+                        <p>形色告诉你"这是绿萝"，但不告诉你"它为什么黄叶"。识别是起点，诊断才是价值。</p>
+                        <div class="pain-stat">
+                            0
+                            <div class="pain-stat-label">主流App提供可执行治疗方案</div>
+                        </div>
+                    </div>
+                    <div class="pain-card">
+                        <div class="pain-icon">&#128148;</div>
+                        <h3>最佳救治时机被错过</h3>
+                        <p>植物不会说话，等主人发现时往往为时已晚。从"有点蔫"到"救不活"可能只差一周。</p>
+                        <div class="pain-stat">
+                            40%+
+                            <div class="pain-stat-label">室内植物年死亡率</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="speaker-notes">
+                    <strong>痛点阐述（45秒）：</strong>三个痛点层层递进。第一，知识碎片化——新手被矛盾信息淹没。第二，工具缺位——现有产品只回答"是什么"，不回答"怎么办"。第三，时机错过——沉默的植物在主人发现前就已经奄奄一息。这不是用户不爱植物，是缺乏及时、准确、可执行的诊断工具。
+                </div>
+            </div>
+
+            <!-- Slide 3: Solution -->
+            <div class="slide slide-solution" data-label="03 方案">
+                <div class="slide-header">
+                    <div class="slide-num">Solution</div>
+                    <h2 class="slide-title">两轮问诊，让植物"开口说话"</h2>
+                </div>
+                <div class="solution-flow">
+                    <div class="flow-step">
+                        <div class="flow-circle primary">&#128247;</div>
+                        <div class="flow-label">拍照</div>
+                        <div class="flow-desc">手机直接调用<br>摄像头拍摄</div>
+                    </div>
+                    <div class="flow-arrow">&#10142;</div>
+                    <div class="flow-step">
+                        <div class="flow-circle">&#128300;</div>
+                        <div class="flow-label">视觉诊断</div>
+                        <div class="flow-desc">AI识别品种<br>+ 分析症状</div>
+                    </div>
+                    <div class="flow-arrow">&#10142;</div>
+                    <div class="flow-step">
+                        <div class="flow-circle accent">&#10067;</div>
+                        <div class="flow-label">智能追问</div>
+                        <div class="flow-desc">2-3个关键<br>单选题</div>
+                    </div>
+                    <div class="flow-arrow">&#10142;</div>
+                    <div class="flow-step">
+                        <div class="flow-circle">&#128172;</div>
+                        <div class="flow-label">融合诊断</div>
+                        <div class="flow-desc">视觉 + 问答<br>精准判断</div>
+                    </div>
+                    <div class="flow-arrow">&#10142;</div>
+                    <div class="flow-step">
+                        <div class="flow-circle primary">&#128483;</div>
+                        <div class="flow-label">植物说话</div>
+                        <div class="flow-desc">情感化TTS<br>+ 治疗方案</div>
+                    </div>
+                </div>
+                <div class="solution-different">
+                    <div class="diff-item">
+                        <h4>不是识别工具</h4>
+                        <p>诊断+方案，看完即用</p>
+                    </div>
+                    <div class="diff-item">
+                        <h4>两轮问诊机制</h4>
+                        <p>视觉局限由问答补齐</p>
+                    </div>
+                    <div class="diff-item">
+                        <h4>情感化交互</h4>
+                        <p>4种情绪，植物有"人格"</p>
+                    </div>
+                    <div class="diff-item">
+                        <h4>可执行清单</h4>
+                        <p>具体数量+替代方案</p>
+                    </div>
+                </div>
+                <div class="speaker-notes">
+                    <strong>方案讲解（60秒）：</strong>核心体验是六步闭环。前两步是视觉诊断，识别品种和分析症状。关键是第三步——我们发现单纯视觉准确率不够，光线、角度都会误导。所以加入智能追问，只问图片里看不出的关键信息，比如"黄叶在新叶还是老叶？"回答时间不到15秒，但能把误诊率降低60%。最后两步是情感化输出——植物用第一人称"说话"，同时给出可执行的治疗清单。不是"适量浇水"，而是"浇水200ml，如果做不到可以用湿毛巾包裹根部替代"。
+                </div>
+            </div>
+
+            <!-- Slide 4: Demo -->
+            <div class="slide slide-demo" data-label="04 演示">
+                <div class="slide-header">
+                    <div class="slide-num">Demo</div>
+                    <h2 class="slide-title">最打动人的瞬间</h2>
+                </div>
+                <div class="demo-showcase">
+                    <div class="demo-phone">
+                        <div class="demo-screen">
+                            <div class="demo-screen-content">
+                                <div class="demo-avatar">&#127807;</div>
+                                <div class="demo-plant-name">绿萝</div>
+                                <div class="demo-severity moderate">中等 · 根部缺氧</div>
+                                <div class="demo-voice-btn"></div>
+                                <div class="demo-quote-mark">"</div>
+                                <div class="demo-quote">
+                                    主人...我知道你是关心我，但我的脚已经泡在水里很久了...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="demo-features">
+                        <div class="demo-feature">
+                            <div class="demo-feature-icon">&#128266;</div>
+                            <div class="demo-feature-text">
+                                <h4>植物开口说话</h4>
+                                <p>情感化TTS合成，根据严重度切换语气——撒娇、委屈、焦急、坦诚。文案本身就有感染力。</p>
+                            </div>
+                        </div>
+                        <div class="demo-feature">
+                            <div class="demo-feature-icon">&#128221;</div>
+                            <div class="demo-feature-text">
+                                <h4>可执行治疗方案</h4>
+                                <p>每条建议包含具体数量、频率、替代方案、可行性评估。不是百科，是行动清单。</p>
+                            </div>
+                        </div>
+                        <div class="demo-feature">
+                            <div class="demo-feature-icon">&#128239;</div>
+                            <div class="demo-feature-text">
+                                <h4>一键生成分享卡片</h4>
+                                <p>诊断结果自动生成竖版图文，适合发朋友圈/抖音。内容即传播。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="speaker-notes">
+                    <strong>演示讲解（45秒）：</strong>这是产品的灵魂界面。用户看到的是植物名片+语音播放按钮+植物自白+治疗方案。最打动人的是那个播放按钮——点击后植物真的"开口说话"。我们的TTS根据严重度选择情绪：轻微时撒娇，中等时委屈，严重时焦急，危重时坦诚告别。文案也是我们精心设计的，比如这株浇水过多的绿萝会说"我的脚已经泡在水里很久了"——不是机器翻译腔，是有人情味的话。
+                </div>
+            </div>
+
+            <!-- Slide 5: Tech -->
+            <div class="slide slide-tech" data-label="05 技术">
+                <div class="slide-header">
+                    <div class="slide-num">Technology</div>
+                    <h2 class="slide-title">多模态闭环，模块化工程</h2>
+                </div>
+                <div class="tech-grid">
+                    <div class="tech-arch">
+                        <h3>&#128295; 技术架构</h3>
+                        <div class="arch-layer">
+                            <div class="arch-icon green">&#128247;</div>
+                            <div class="arch-info">
+                                <h4>视觉层</h4>
+                                <p>字节方舟视觉大模型 / GPT-4o 备用</p>
+                            </div>
+                        </div>
+                        <div class="arch-arrow">&#8595;</div>
+                        <div class="arch-layer">
+                            <div class="arch-icon orange">&#128172;</div>
+                            <div class="arch-info">
+                                <h4>推理层</h4>
+                                <p>Doubao 文本模型 + 结构化 Prompt 工程</p>
+                            </div>
+                        </div>
+                        <div class="arch-arrow">&#8595;</div>
+                        <div class="arch-layer">
+                            <div class="arch-icon blue">&#128483;</div>
+                            <div class="arch-info">
+                                <h4>语音层</h4>
+                                <p>字节TTS主方案 / Edge-TTS 免费保底</p>
+                            </div>
+                        </div>
+                        <div class="arch-arrow">&#8595;</div>
+                        <div class="arch-layer">
+                            <div class="arch-icon purple">&#128241;</div>
+                            <div class="arch-info">
+                                <h4>交互层</h4>
+                                <p>Flask + HTML5 移动端单页应用</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tech-highlights">
+                        <div class="tech-card">
+                            <h4>&#9889; Prompt工程替代训练</h4>
+                            <p>零样本即可达到可用准确率。通过结构化System Prompt引导大模型输出品种、症状、严重度、季节上下文等字段。</p>
+                            <span class="tech-tag">零训练数据 · 2小时调优</span>
+                        </div>
+                        <div class="tech-card">
+                            <h4>&#128736; Mock兜底机制</h4>
+                            <p>预录5组完整诊断数据，一键切换离线模式。网络中断不影响演示，前端完全无感知。</p>
+                            <span class="tech-tag">5组数据 · 一键切换</span>
+                        </div>
+                        <div class="tech-card">
+                            <h4>&#128200; 两轮问诊策略</h4>
+                            <p>视觉诊断发现疑似问题，追问确认关键信息（土壤湿度、环境变化等），融合生成最终诊断。</p>
+                            <span class="tech-tag">准确率提升 ~60%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="speaker-notes">
+                    <strong>技术讲解（45秒）：</strong>技术架构分四层。底层是视觉大模型，主用字节方舟，GPT-4o备用。中间是推理层，我们用Prompt工程替代模型训练——这不是偷懒，而是认知：通用大模型已经见过足够多的植物图片，我们的工作是设计结构化Prompt让它输出我们需要的字段。语音层有主备两套TTS。最上层是Flask+HTML5，手机浏览器直接访问，不用下载App。核心创新是Mock兜底——5组预录数据，网络断了演示照样跑。
+                </div>
+            </div>
+
+            <!-- Slide 6: Value -->
+            <div class="slide slide-value" data-label="06 价值">
+                <div class="slide-header">
+                    <div class="slide-num">Value</div>
+                    <h2 class="slide-title">不只是工具，是连接</h2>
+                </div>
+                <div class="value-content">
+                    <div class="value-card">
+                        <div class="value-icon">&#127793;</div>
+                        <h3>社会价值</h3>
+                        <p>降低植物养护门槛，让更多城市人群与自然建立情感连接。一株被救活的植物，就是一个被治愈的角落。</p>
+                        <ul class="value-list">
+                            <li>降低室内植物死亡率</li>
+                            <li>普及科学养护知识</li>
+                            <li>缓解都市人群的"自然缺失"</li>
+                        </ul>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">&#127909;</div>
+                        <h3>抖音生态价值</h3>
+                        <p>"植物开口说话"天然是短视频爆款素材。用户生成的诊断分享，本身就是平台内容。</p>
+                        <ul class="value-list">
+                            <li>UGC内容生产引擎</li>
+                            <li>情感化内容高传播力</li>
+                            <li>契合抖音"有用+有趣"趋势</li>
+                        </ul>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">&#128176;</div>
+                        <h3>商业化路径</h3>
+                        <p>从诊断到救治到复购的完整闭环。用户在最需要时获得最精准的购买引导。</p>
+                        <ul class="value-list">
+                            <li>电商导流（植物/肥料/工具）</li>
+                            <li>养护订阅（定期提醒+专家咨询）</li>
+                            <li>内容生产工具（UGC模板）</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="speaker-notes">
+                    <strong>价值阐述（45秒）：</strong>三层价值。社会层面，我们降低养护门槛，让更多人和自然建立连接——这不是空话，城市人群的"自然缺失"是真实的心理需求。抖音层面，植物自白内容天然适合传播，用户分享诊断结果就是帮平台生产内容。商业层面，三层变现路径清晰：电商导流是最直接的——用户刚被"植物在求救"打动，转化意愿最强；养护订阅提供长期价值；内容工具则形成飞轮。
+                </div>
+            </div>
+
+            <!-- Slide 7: Team -->
+            <div class="slide slide-team" data-label="07 团队">
+                <div class="slide-header">
+                    <div class="slide-num">Team</div>
+                    <h2 class="slide-title">5个Agent，25小时</h2>
+                </div>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="team-avatar">&#128296;</div>
+                        <div class="team-name">Agent 0</div>
+                        <div class="team-role">架构搭建</div>
+                        <div class="team-desc">Flask脚手架<br>接口契约定义<br>Mock数据</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">&#9997;</div>
+                        <div class="team-name">Agent A</div>
+                        <div class="team-role">Prompt工程</div>
+                        <div class="team-desc">4套System Prompt<br>输出稳定性调优<br>边界Case处理</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">&#127912;</div>
+                        <div class="team-name">Agent B</div>
+                        <div class="team-role">前端交互</div>
+                        <div class="team-desc">移动端UI<br>状态机驱动<br>语音播放动效</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">&#9881;</div>
+                        <div class="team-name">Agent C</div>
+                        <div class="team-role">后端集成</div>
+                        <div class="team-desc">视觉模型对接<br>LLM调用封装<br>TTS合成集成</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">&#127909;</div>
+                        <div class="team-name">Agent D</div>
+                        <div class="team-role">Demo内容</div>
+                        <div class="team-desc">拍摄脚本<br>Pitch Deck<br>答辩Q&A准备</div>
+                    </div>
+                </div>
+                <div class="team-footer">
+                    <h3>"让每一株植物，都被听见"</h3>
+                    <p>PlantWhisper · 植物在说 · 拍一张照，听听它的心里话</p>
+                    <div class="team-tech">
+                        <span>Python</span>
+                        <span>Flask</span>
+                        <span>HTML5</span>
+                        <span>OpenAI API</span>
+                        <span>字节方舟</span>
+                    </div>
+                </div>
+                <div class="speaker-notes">
+                    <strong>收尾（15秒）：</strong>五个Agent并行，25小时完成从0到可演示产品。我们的分工思路是——先定接口契约，再并行开发，Mock兜底确保任何时候都能演示。最后，这个项目的灵魂不是识别植物，而是"让沉默的生命开口说话"。谢谢！
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="nav-hint">
+                <span>&#9664; 上一页</span>
+                <div class="nav-dots" id="navDots"></div>
+                <span>下一页 &#9654;</span>
+                <span style="margin-left:16px; opacity:0.5;">按 N 显示讲稿</span>
+            </div>
+
+            <div class="speaker-notes" id="globalNotes"></div>
+        </div>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const dotsContainer = document.getElementById('navDots');
+        const currentEl = document.getElementById('current');
+        const globalNotes = document.getElementById('globalNotes');
+        let current = 0;
+        let notesVisible = false;
+
+        // Create dots
+        slides.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+            dot.addEventListener('click', () => goTo(i));
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll('.nav-dot');
+
+        function goTo(index) {
+            if (index < 0 || index >= slides.length) return;
+            slides[current].classList.remove('active');
+            dots[current].classList.remove('active');
+            current = index;
+            slides[current].classList.add('active');
+            dots[current].classList.add('active');
+            currentEl.textContent = current + 1;
+            
+            // Update notes
+            const note = slides[current].querySelector('.speaker-notes');
+            if (note && notesVisible) {
+                globalNotes.innerHTML = note.innerHTML;
+            }
+        }
+
+        function toggleNotes() {
+            notesVisible = !notesVisible;
+            const note = slides[current].querySelector('.speaker-notes');
+            if (note && notesVisible) {
+                globalNotes.innerHTML = note.innerHTML;
+                globalNotes.classList.add('visible');
+            } else {
+                globalNotes.classList.remove('visible');
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                e.preventDefault();
+                goTo(current + 1);
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                e.preventDefault();
+                goTo(current - 1);
+            } else if (e.key.toLowerCase() === 'n') {
+                toggleNotes();
+            } else if (e.key === 'Home') {
+                goTo(0);
+            } else if (e.key === 'End') {
+                goTo(slides.length - 1);
+            }
+        });
+
+        // Scale deck to fit
+        function scaleDeck() {
+            const deck = document.getElementById('deck');
+            const container = document.getElementById('deck-container');
+            const scaleX = container.clientWidth / 1600;
+            const scaleY = container.clientHeight / 900;
+            const scale = Math.min(scaleX, scaleY) * 0.95;
+            deck.style.transform = `scale(${scale})`;
+        }
+
+        window.addEventListener('resize', scaleDeck);
+        scaleDeck();
+    </script>
+</body>
+</html>

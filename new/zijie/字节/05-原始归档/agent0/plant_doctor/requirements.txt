@@ -1,0 +1,21 @@
+# PlantWhisper - Python依赖
+# 安装: pip install -r requirements.txt
+
+# Web框架
+Flask==3.0.3
+Werkzeug==3.0.3
+
+# HTTP请求（LLM + TTS API调用）
+requests==2.32.3
+
+# TTS保底方案（免费离线TTS）
+edge-tts==6.1.12
+
+# 环境变量管理（可选，用于加载 .env 文件）
+python-dotenv==1.0.1
+
+# 图片处理（预留，用于图片质量预检）
+Pillow==10.4.0
+
+# 工具
+uuid-utils==0.9.0

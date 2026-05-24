@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#2E7D32">
+    <title>PlantWhisper - 植物在说</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 状态指示器 -->
+        <div class="status-bar">
+            <div class="status-dot" id="statusDot"></div>
+            <span class="status-text" id="statusText">准备就绪</span>
+        </div>
+
+        <!-- STATE_IDLE: 首页 -->
+        <section class="screen" id="screenIdle">
+            <div class="hero">
+                <div class="logo-mark">PW</div>
+                <h1 class="app-title">植物在说</h1>
+                <p class="app-slogan">拍一张照，听听它的心里话</p>
+            </div>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <span class="feature-num">1</span>
+                    <span>拍照识别植物病症</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-num">2</span>
+                    <span>AI问诊精准诊断</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-num">3</span>
+                    <span>植物开口"说话"</span>
+                </div>
+            </div>
+            <div class="action-area">
+                <label for="cameraInput" class="btn-primary">
+                    <span class="btn-icon">[camera]</span>
+                    <span>拍照诊断</span>
+                </label>
+                <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+                <label for="uploadInput" class="btn-secondary">从相册选择</label>
+                <input type="file" id="uploadInput" accept="image/*" hidden>
+            </div>
+        </section>
+
+        <!-- STATE_PREVIEW: 图片预览 -->
+        <section class="screen hidden" id="screenPreview">
+            <div class="preview-header">
+                <button class="btn-back" id="btnBackPreview">&larr; 返回</button>
+                <h2>确认照片</h2>
+            </div>
+            <div class="preview-image-wrap">
+                <img id="previewImage" src="" alt="植物照片">
+                <div class="photo-tip" id="photoTip">
+                    <span class="tip-icon">[tip]</span>
+                    <span>建议在自然光下拍摄，让植物占画面主要位置</span>
+                </div>
+            </div>
+            <div class="action-area">
+                <button class="btn-primary" id="btnAnalyze">
+                    <span class="btn-icon">[scan]</span>
+                    <span>开始分析</span>
+                </button>
+                <button class="btn-ghost" id="btnRetake">重新拍摄</button>
+            </div>
+        </section>
+
+        <!-- STATE_ANALYZING: 分析中 -->
+        <section class="screen hidden" id="screenAnalyzing">
+            <div class="analyzing-content">
+                <div class="spinner-leaf"></div>
+                <h2 class="analyzing-title">正在观察你的植物...</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="fact-carousel" id="factCarousel">你知道吗？绿萝其实是藤本植物</p>
+            </div>
+        </section>
+
+        <!-- STATE_QUESTIONING: 追问 -->
+        <section class="screen hidden" id="screenQuestioning">
+            <div class="question-header">
+                <button class="btn-back" id="btnBackQuestion">&larr; 返回</button>
+                <div class="ai-avatar">
+                    <span class="avatar-icon">[bot]</span>
+                </div>
+                <p class="ai-greeting">为了更准确，想确认几个问题</p>
+            </div>
+            <div class="questions-list" id="questionsList">
+                <!-- 问题卡片动态插入 -->
+            </div>
+            <div class="action-area">
+                <button class="btn-primary" id="btnSubmitAnswers" disabled>
+                    提交回答，查看诊断
+                </button>
+            </div>
+        </section>
+
+        <!-- STATE_DIAGNOSING: 综合诊断中 -->
+        <section class="screen hidden" id="screenDiagnosing">
+            <div class="analyzing-content">
+                <div class="spinner-leaf"></div>
+                <h2 class="analyzing-title">正在综合判断中...</h2>
+                <p class="analyzing-sub">结合视觉和问答生成最终诊断</p>
+            </div>
+        </section>
+
+        <!-- STATE_RESULT: 诊断结果 -->
+        <section class="screen hidden" id="screenResult">
+            <div class="result-header">
+                <button class="btn-back" id="btnBackResult">&larr; 诊断新植物</button>
+            </div>
+
+            <!-- 植物名片 -->
+            <div class="plant-card" id="plantCard">
+                <img class="plant-photo" id="resultPhoto" src="" alt="">
+                <div class="plant-info">
+                    <h2 class="plant-name" id="plantName">--</h2>
+                    <p class="plant-name-en" id="plantNameEn">--</p>
+                    <span class="severity-badge" id="severityBadge">--</span>
+                </div>
+            </div>
+
+            <!-- 语音播放 -->
+            <div class="voice-section">
+                <button class="voice-btn" id="voiceBtn">
+                    <span class="voice-icon">[play]</span>
+                    <span class="voice-label">听听它怎么说</span>
+                </button>
+                <div class="waveform hidden" id="waveform">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <!-- 植物自白 -->
+            <div class="monologue-card" id="monologueCard">
+                <div class="quote-mark">"</div>
+                <p class="monologue-text" id="monologueText">--</p>
+                <p class="catchphrase" id="catchphrase">--</p>
+            </div>
+
+            <!-- 治疗方案 -->
+            <div class="treatment-card">
+                <h3 class="section-title">治疗方案</h3>
+                <div class="urgency-tag" id="urgencyTag">--</div>
+                <div class="steps-list" id="stepsList">
+                    <!-- 步骤动态插入 -->
+                </div>
+                <div class="recovery-info">
+                    <span class="recovery-label">预计恢复</span>
+                    <span class="recovery-time" id="recoveryTime">--</span>
+                </div>
+                <div class="prevention-section">
+                    <h4>预防措施</h4>
+                    <ul class="prevention-list" id="preventionList">
+                        <!-- 预防措施动态插入 -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 操作按钮 -->
+            <div class="result-actions">
+                <button class="btn-primary" id="btnShare">
+                    <span class="btn-icon">[share]</span>
+                    <span>生成分享卡片</span>
+                </button>
+                <button class="btn-secondary" id="btnNewDiagnosis">诊断其他植物</button>
+            </div>
+        </section>
+
+        <!-- 图片质量提示遮罩 -->
+        <div class="quality-overlay hidden" id="qualityOverlay">
+            <div class="quality-card">
+                <div class="quality-icon">📷</div>
+                <h3 class="quality-title" id="qualityTitle">照片质量提示</h3>
+                <ul class="quality-issues" id="qualityIssues">
+                    <!-- 动态插入问题列表 -->
+                </ul>
+                <div class="quality-actions">
+                    <button class="btn-secondary" id="btnQualityRetake">重新拍摄</button>
+                    <button class="btn-primary" id="btnQualityIgnore">仍要分析</button>
+                </div>
+            </div>
+        </div>
+        <!-- 分享卡片遮罩 -->
+        <div class="share-overlay hidden" id="shareOverlay">
+            <div class="share-card" id="shareCard">
+                <div class="share-header">
+                    <span class="share-logo">PW</span>
+                    <span class="share-app">植物在说</span>
+                </div>
+                <img class="share-photo" id="sharePhoto" src="" alt="">
+                <p class="share-monologue" id="shareMonologue">--</p>
+                <p class="share-catchphrase" id="shareCatchphrase">--</p>
+                <div class="share-footer">
+                    <span>扫码让植物开口说话</span>
+                    <div class="share-qr">[QR]</div>
+                </div>
+            </div>
+            <button class="btn-close-share" id="btnCloseShare">关闭</button>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

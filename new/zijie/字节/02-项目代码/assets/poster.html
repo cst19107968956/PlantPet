@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantPet 游园会海报</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1B5E20;
+            --primary-light: #4CAF50;
+            --primary-pale: #E8F5E9;
+            --accent: #FF6F00;
+            --text-dark: #1A1A1A;
+            --text-body: #333;
+            --text-muted: #666;
+            --white: #FFFFFF;
+            --bg-cream: #F9F8F4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: #222;
+            display: flex; justify-content: center;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .poster {
+            width: 600px;
+            /* A2 proportion roughly 420:594, scaled */
+            background: var(--white);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 80px rgba(0,0,0,0.4);
+        }
+
+        /* ===== Header Section ===== */
+        .poster-header {
+            background: linear-gradient(160deg, var(--primary) 0%, #2E7D32 40%, #66BB6A 100%);
+            padding: 48px 40px 40px;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .poster-header::before {
+            content: '';
+            position: absolute;
+            top: -100px; right: -100px;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .header-leaf {
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        .header-leaf-1 { top: -40px; right: -30px; transform: rotate(20deg); }
+        .header-leaf-2 { bottom: -60px; left: -40px; transform: rotate(-10deg); font-size: 160px; }
+
+        .event-tag {
+            display: inline-block;
+            padding: 6px 16px;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 100px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .poster-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .poster-slogan {
+            font-size: 20px;
+            font-weight: 300;
+            opacity: 0.9;
+            letter-spacing: 3px;
+        }
+
+        .poster-english {
+            font-size: 14px;
+            opacity: 0.6;
+            letter-spacing: 4px;
+            margin-top: 8px;
+            font-weight: 300;
+        }
+
+        /* ===== Problem Section ===== */
+        .poster-section {
+            padding: 36px 40px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--primary-light);
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .problem-text {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .problem-stat {
+            display: flex; align-items: baseline;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .problem-stat-num {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--accent);
+            font-family: 'Noto Serif SC', serif;
+            line-height: 1;
+        }
+
+        .problem-stat-label {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ===== Solution Visual ===== */
+        .solution-visual {
+            padding: 36px 40px;
+            background: var(--bg-cream);
+        }
+
+        .flow-steps {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .flow-item {
+            display: flex; flex-direction: column;
+            align-items: center;
+            text-align: center;
+            flex: 1;
+        }
+
+        .flow-circle {
+            width: 56px; height: 56px;
+            border-radius: 50%;
+            background: var(--white);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .flow-circle.highlight {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: 0 4px 16px rgba(27,94,32,0.25);
+        }
+
+        .flow-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .flow-arrow {
+            color: var(--primary-light);
+            opacity: 0.4;
+            font-size: 16px;
+            margin-top: -20px;
+        }
+
+        /* ===== Features ===== */
+        .features-section {
+            padding: 36px 40px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .feature-box {
+            padding: 20px;
+            border-radius: 16px;
+            background: var(--white);
+            border: 1px solid #eee;
+        }
+
+        .feature-box h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        .feature-box p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ===== Demo Quote ===== */
+        .quote-section {
+            padding: 40px;
+            background: linear-gradient(135deg, var(--primary-pale) 0%, #C8E6C9 100%);
+            text-align: center;
+            position: relative;
+        }
+
+        .quote-mark {
+            font-size: 80px;
+            color: var(--primary-light);
+            opacity: 0.2;
+            line-height: 0.5;
+            font-family: 'Noto Serif SC', serif;
+        }
+
+        .quote-text {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--primary);
+            line-height: 1.7;
+            margin: 16px 0;
+        }
+
+        .quote-source {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ===== QR & Footer ===== */
+        .poster-footer {
+            padding: 36px 40px;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            background: var(--white);
+        }
+
+        .qr-area {
+            width: 120px; height: 120px;
+            background: var(--bg-cream);
+            border-radius: 16px;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            border: 2px dashed #ddd;
+            flex-shrink: 0;
+        }
+
+        .qr-placeholder {
+            font-size: 40px;
+            opacity: 0.3;
+        }
+
+        .qr-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .footer-info h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .footer-info p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .footer-tags {
+            display: flex; gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .footer-tag {
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 500;
+            background: var(--primary-pale);
+            color: var(--primary);
+        }
+
+        /* ===== Bottom Bar ===== */
+        .bottom-bar {
+            background: var(--text-dark);
+            color: var(--white);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .bottom-bar .team-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .bottom-bar .track-info {
+            font-size: 12px;
+            opacity: 0.6;
+        }
+
+        /* Print styles */
+        @media print {
+            body { background: white; padding: 0; }
+            .poster { box-shadow: none; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <!-- Header -->
+        <div class="poster-header">
+            <div class="header-leaf header-leaf-1">&#127807;</div>
+            <div class="header-leaf header-leaf-2">&#127808;</div>
+            <div class="event-tag">抖音AI创变者计划 · 长三角TOP高校站</div>
+            <h1 class="poster-title">植物在说</h1>
+            <p class="poster-slogan">拍一张照，听听它的心里话</p>
+            <p class="poster-english">PLANT WHISPER</p>
+        </div>
+
+        <!-- Problem -->
+        <div class="poster-section">
+            <div class="section-label">Problem</div>
+            <p class="problem-text">
+                城市人群植物年死亡率超过40%——<br>
+                不是不爱，是植物不会告诉你它怎么了。
+            </p>
+            <div class="problem-stat">
+                <span class="problem-stat-num">40%+</span>
+                <span class="problem-stat-label">室内植物每年死于"沉默"</span>
+            </div>
+        </div>
+
+        <!-- Solution Flow -->
+        <div class="solution-visual">
+            <div class="section-label">Solution</div>
+            <div class="flow-steps">
+                <div class="flow-item">
+                    <div class="flow-circle highlight">&#128247;</div>
+                    <div class="flow-name">拍照</div>
+                </div>
+                <div class="flow-arrow">&#10142;</div>
+                <div class="flow-item">
+                    <div class="flow-circle">&#128300;</div>
+                    <div class="flow-name">AI诊断</div>
+                </div>
+                <div class="flow-arrow">&#10142;</div>
+                <div class="flow-item">
+                    <div class="flow-circle highlight">&#10067;</div>
+                    <div class="flow-name">追问</div>
+                </div>
+                <div class="flow-arrow">&#10142;</div>
+                <div class="flow-item">
+                    <div class="flow-circle">&#128483;</div>
+                    <div class="flow-name">听它说</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="features-section">
+            <div class="section-label">Highlights</div>
+            <div class="features-grid">
+                <div class="feature-box">
+                    <h4>&#128266; 情感化语音</h4>
+                    <p>植物用第一人称"开口说话"，4种情绪匹配不同严重程度</p>
+                </div>
+                <div class="feature-box">
+                    <h4>&#128221; 可执行方案</h4>
+                    <p>具体数量+替代方案+可行性评估，看完就能做</p>
+                </div>
+                <div class="feature-box">
+                    <h4>&#128200; 两轮问诊</h4>
+                    <p>视觉+问答融合诊断，准确率提升约60%</p>
+                </div>
+                <div class="feature-box">
+                    <h4>&#128239; 一键分享</h4>
+                    <p>生成竖版图文卡片，适合发朋友圈和抖音</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quote -->
+        <div class="quote-section">
+            <div class="quote-mark">"</div>
+            <p class="quote-text">
+                主人...我的脚已经<br>泡在水里很久了
+            </p>
+            <p class="quote-source">—— 一株浇水过多的绿萝</p>
+        </div>
+
+        <!-- Footer -->
+        <div class="poster-footer">
+            <div class="qr-area">
+                <div class="qr-placeholder">&#9633;</div>
+                <div class="qr-label">扫码体验</div>
+            </div>
+            <div class="footer-info">
+                <h4>PlantPet · 植物在说</h4>
+                <p>赛道四（视觉搜索）+ 赛道二（内容重构）<br>多模态AI · 情感化交互 · 可执行方案</p>
+                <div class="footer-tags">
+                    <span class="footer-tag">Flask</span>
+                    <span class="footer-tag">字节方舟</span>
+                    <span class="footer-tag">TTS</span>
+                    <span class="footer-tag">HTML5</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="bottom-bar">
+            <span class="team-name">PlantPet Team</span>
+            <span class="track-info">抖音AI创变者计划 · 25小时黑客松</span>
+        </div>
+    </div>
+
+    <script>
+        // Auto-scale for screen preview
+        function fitPoster() {
+            const poster = document.querySelector('.poster');
+            const maxH = window.innerHeight - 80;
+            const scale = Math.min(1, maxH / poster.offsetHeight);
+            poster.style.transform = `scale(${scale})`;
+            poster.style.transformOrigin = 'top center';
+        }
+        window.addEventListener('resize', fitPoster);
+        fitPoster();
+    </script>
+</body>
+</html>
